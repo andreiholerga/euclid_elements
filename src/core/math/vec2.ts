@@ -51,3 +51,48 @@ export function sub(a: Vec2, b: Vec2): Vec2 {
   assertFiniteVec2(b);
   return vec2(a.x - b.x, a.y - b.y);
 }
+
+/**
+ * Scales a 2D vector by a finite scalar (`scalar * v`).
+ *
+ * @throws {RangeError} If `scalar` is non-finite.
+ */
+export function scale(v: Vec2, scalar: number): Vec2 {
+  assertFiniteVec2(v);
+  if (!isFiniteNumber(scalar)) {
+    throw new RangeError('Scale factor must be a finite number.');
+  }
+  return vec2(v.x * scalar, v.y * scalar);
+}
+
+/**
+ * Returns the additive inverse (`-v`) of a 2D vector.
+ */
+export function negate(v: Vec2): Vec2 {
+  return scale(v, -1);
+}
+
+/**
+ * Computes the squared Euclidean length (`v.x^2 + v.y^2`).
+ */
+export function lengthSq(v: Vec2): number {
+  assertFiniteVec2(v);
+  return v.x * v.x + v.y * v.y;
+}
+
+/**
+ * Computes the Euclidean length (`|v|`).
+ */
+export function length(v: Vec2): number {
+  assertFiniteVec2(v);
+  return Math.hypot(v.x, v.y);
+}
+
+/**
+ * Computes the Euclidean distance between points `a` and `b` (`|b - a|`).
+ */
+export function distance(a: Vec2, b: Vec2): number {
+  assertFiniteVec2(a);
+  assertFiniteVec2(b);
+  return Math.hypot(b.x - a.x, b.y - a.y);
+}
