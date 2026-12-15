@@ -1,0 +1,10 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "entryPoints": ["src/core/index.ts", "src/services/index.ts"],
+  "out": "docs/api",
+  "name": "Euclid's Elements — API Documentation",
+  "readme": "README.md",
+  "includeVersion": true,
+  "excludePrivate": false,
+  "excludeInternal": false
+}
