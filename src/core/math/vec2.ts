@@ -1,4 +1,4 @@
-import { isFiniteNumber } from '../constants.ts';
+import { EPSILON, approxEqual, isFiniteNumber } from '../constants.ts';
 
 /**
  * Immutable 2D Euclidean vector / point with finite real coordinates.
@@ -95,4 +95,53 @@ export function distance(a: Vec2, b: Vec2): number {
   assertFiniteVec2(a);
   assertFiniteVec2(b);
   return Math.hypot(b.x - a.x, b.y - a.y);
+}
+
+/**
+ * Computes the Euclidean dot product (`a.x * b.x + a.y * b.y`).
+ */
+export function dot(a: Vec2, b: Vec2): number {
+  assertFiniteVec2(a);
+  assertFiniteVec2(b);
+  return a.x * b.x + a.y * b.y;
+}
+
+/**
+ * Computes the 2D scalar cross product (`a.x * b.y - a.y * b.x`).
+ * Positive when `b` is counter-clockwise from `a`, negative when clockwise, zero when collinear.
+ */
+export function cross(a: Vec2, b: Vec2): number {
+  assertFiniteVec2(a);
+  assertFiniteVec2(b);
+  return a.x * b.y - a.y * b.x;
+}
+
+/**
+ * Returns the unit-length vector pointing in the same direction as `v`.
+ *
+ * @throws {RangeError} If `v` has zero (or near-zero) length.
+ */
+export function normalize(v: Vec2): Vec2 {
+  const len = length(v);
+  if (len <= EPSILON) {
+    throw new RangeError('Cannot normalize a zero-length vector.');
+  }
+  return vec2(v.x / len, v.y / len);
+}
+
+/**
+ * Returns `v` rotated 90 degrees counter-clockwise (`(-v.y, v.x)`).
+ */
+export function perp(v: Vec2): Vec2 {
+  assertFiniteVec2(v);
+  return vec2(-v.y, v.x);
+}
+
+/**
+ * Checks whether two 2D vectors are approximately equal within `tolerance`.
+ */
+export function vec2Equals(a: Vec2, b: Vec2, tolerance: number = EPSILON): boolean {
+  assertFiniteVec2(a);
+  assertFiniteVec2(b);
+  return approxEqual(a.x, b.x, tolerance) && approxEqual(a.y, b.y, tolerance);
 }

@@ -1,5 +1,19 @@
 import { describe, expect, it } from 'vitest';
-import { add, distance, length, lengthSq, negate, scale, sub, vec2 } from '../../../src/core/math/vec2.ts';
+import {
+  add,
+  cross,
+  distance,
+  dot,
+  length,
+  lengthSq,
+  negate,
+  normalize,
+  perp,
+  scale,
+  sub,
+  vec2,
+  vec2Equals,
+} from '../../../src/core/math/vec2.ts';
 
 describe('core/math/vec2', () => {
   it('constructs immutable finite vectors and rejects non-finite coordinates', () => {
@@ -28,5 +42,22 @@ describe('core/math/vec2', () => {
     expect(lengthSq(vec2(3, 4))).toBe(25);
     expect(length(vec2(3, 4))).toBe(5);
     expect(distance(vec2(1, 2), vec2(4, 6))).toBe(5);
+  });
+
+  it('computes dot and 2D scalar cross products', () => {
+    const a = vec2(3, 4);
+    const b = vec2(-4, 3);
+    expect(dot(a, b)).toBe(0);
+    expect(cross(a, b)).toBe(25);
+    expect(cross(b, a)).toBe(-25);
+  });
+
+  it('normalizes vectors, computes perpendiculars, and compares approximately', () => {
+    expect(vec2Equals(normalize(vec2(3, 4)), vec2(0.6, 0.8))).toBe(true);
+    expect(() => normalize(vec2(0, 0))).toThrow(RangeError);
+    expect(perp(vec2(3, 4))).toEqual({ x: -4, y: 3 });
+    expect(vec2Equals(vec2(0.1 + 0.2, 1), vec2(0.3, 1))).toBe(true);
+    expect(vec2Equals(vec2(1, 2), vec2(1, 2.01), 0.05)).toBe(true);
+    expect(vec2Equals(vec2(1, 2), vec2(1, 3))).toBe(false);
   });
 });

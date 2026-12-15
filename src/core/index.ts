@@ -16,4 +16,9 @@ export {
   lengthSq,
   length,
   distance,
+  dot,
+  cross,
+  normalize,
+  perp,
+  vec2Equals,
 } from './math/vec2.ts';
