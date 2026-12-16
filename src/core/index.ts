@@ -49,3 +49,9 @@ export {
   triangleArea,
   angleAtVertex,
 } from './math/line.ts';
+export {
+  type DagNode,
+  type DagEdge,
+  DAG,
+  createDAG,
+} from './dag/dag.ts';
