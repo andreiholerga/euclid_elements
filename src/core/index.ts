@@ -31,3 +31,8 @@ export {
   isPointOnCircle,
   circleEquals,
 } from './math/circle.ts';
+export {
+  type CircleIntersectionKind,
+  type CircleIntersectionResult,
+  intersectCircles,
+} from './math/intersections.ts';
