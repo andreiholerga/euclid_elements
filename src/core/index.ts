@@ -22,3 +22,12 @@ export {
   perp,
   vec2Equals,
 } from './math/vec2.ts';
+export {
+  type Circle,
+  assertValidCircle,
+  circle,
+  circleFromPoints,
+  pointOnCircle,
+  isPointOnCircle,
+  circleEquals,
+} from './math/circle.ts';
