@@ -36,3 +36,16 @@ export {
   type CircleIntersectionResult,
   intersectCircles,
 } from './math/intersections.ts';
+export {
+  type Line,
+  assertValidLine,
+  line,
+  lineDirection,
+  lineLength,
+  signedDistanceToLine,
+  distanceToLine,
+  isPointOnLine,
+  areCollinear,
+  triangleArea,
+  angleAtVertex,
+} from './math/line.ts';
