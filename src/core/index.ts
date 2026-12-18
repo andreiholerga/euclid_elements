@@ -34,7 +34,11 @@ export {
 export {
   type CircleIntersectionKind,
   type CircleIntersectionResult,
+  type LineCircleIntersectionKind,
+  type LineCircleIntersectionResult,
+  extendSegment,
   intersectCircles,
+  intersectLineCircle,
 } from './math/intersections.ts';
 export {
   type Line,

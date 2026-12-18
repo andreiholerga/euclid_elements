@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { approxEqual } from '../../../src/core/constants.ts';
 import { circle, circleFromPoints, isPointOnCircle } from '../../../src/core/math/circle.ts';
-import { intersectCircles } from '../../../src/core/math/intersections.ts';
+import {
+  extendSegment,
+  intersectCircles,
+  intersectLineCircle,
+} from '../../../src/core/math/intersections.ts';
+import { areCollinear, isPointOnLine, line, lineLength } from '../../../src/core/math/line.ts';
 import { distance, vec2, vec2Equals } from '../../../src/core/math/vec2.ts';
 
 describe('core/math/intersections', () => {
@@ -74,12 +79,54 @@ describe('core/math/intersections', () => {
     }
   });
 
-  it('validates circles and tolerance arguments', () => {
+  it('validates circles and tolerance arguments for intersectCircles', () => {
     const valid = circle(vec2(0, 0), 2);
     const invalid = { center: vec2(0, 0), radius: -1 };
     expect(() => intersectCircles(invalid, valid)).toThrow(RangeError);
     expect(() => intersectCircles(valid, invalid)).toThrow(RangeError);
     expect(() => intersectCircles(valid, valid, -0.1)).toThrow(RangeError);
     expect(() => intersectCircles(valid, valid, Number.NaN)).toThrow(RangeError);
+  });
+
+  it('extends a segment continuously past its second endpoint (Postulate 2)', () => {
+    const seg = line(vec2(1, 2), vec2(4, 6));
+    const extended = extendSegment(seg, 10);
+    expect(vec2Equals(extended.p1, seg.p1)).toBe(true);
+    expect(vec2Equals(extended.p2, vec2(10, 14))).toBe(true);
+    expect(approxEqual(lineLength(extended), 15)).toBe(true);
+    expect(areCollinear(seg.p1, seg.p2, extended.p2)).toBe(true);
+
+    expect(() => extendSegment(seg, 0)).toThrow(RangeError);
+    expect(() => extendSegment(seg, -3)).toThrow(RangeError);
+    expect(() => extendSegment(seg, Number.NaN)).toThrow(RangeError);
+  });
+
+  it('computes line-circle intersections (none, tangent, secant) sorted along line direction', () => {
+    const c = circle(vec2(0, 0), 5);
+
+    const miss = intersectLineCircle(line(vec2(-2, 6), vec2(2, 6)), c);
+    expect(miss).toEqual({ kind: 'none', points: [] });
+
+    const tangent = intersectLineCircle(line(vec2(-3, 5), vec2(3, 5)), c);
+    expect(tangent.kind).toBe('tangent');
+    expect(tangent.points).toHaveLength(1);
+    expect(vec2Equals(tangent.points[0], vec2(0, 5))).toBe(true);
+
+    const nearTangent = intersectLineCircle(line(vec2(-3, 5 + 1e-12), vec2(3, 5 + 1e-12)), c);
+    expect(nearTangent.kind).toBe('tangent');
+    expect(nearTangent.points).toHaveLength(1);
+
+    const secant = intersectLineCircle(line(vec2(0, 3), vec2(2, 3)), c);
+    expect(secant.kind).toBe('two');
+    expect(secant.points).toHaveLength(2);
+    expect(vec2Equals(secant.points[0], vec2(-4, 3))).toBe(true);
+    expect(vec2Equals(secant.points[1], vec2(4, 3))).toBe(true);
+    for (const pt of secant.points) {
+      expect(isPointOnCircle(c, pt)).toBe(true);
+      expect(isPointOnLine(line(vec2(0, 3), vec2(2, 3)), pt)).toBe(true);
+    }
+
+    expect(() => intersectLineCircle(line(vec2(0, 0), vec2(1, 0)), c, -1)).toThrow(RangeError);
+    expect(() => intersectLineCircle(line(vec2(0, 0), vec2(1, 0)), c, Number.NaN)).toThrow(RangeError);
   });
 });
