@@ -27,3 +27,13 @@ export {
   type ProofExecutionResult,
 } from './proofTypes.ts';
 export { executeProof } from './proofEngine.ts';
+export {
+  DEFAULT_MAX_COORD,
+  type ValidationResult,
+  validateCoordinate,
+  validateDistinctPoints,
+  validateNonCollinearTriangle,
+  validatePointOverrides,
+  validateProofDefinition,
+  validateBookCatalogue,
+} from './validation.ts';
