@@ -37,3 +37,15 @@ export {
   validateProofDefinition,
   validateBookCatalogue,
 } from './validation.ts';
+export {
+  BOOK1_DEFINITIONS,
+  BOOK1_POSTULATES,
+  BOOK1_COMMON_NOTIONS,
+  BOOK1_FOUNDATIONS,
+} from './book1/foundations.ts';
+export {
+  PROP_I_1,
+  BOOK1_PROPOSITIONS,
+  BOOK1_CATALOG,
+  buildBook1DAG,
+} from './book1/propositions.ts';
