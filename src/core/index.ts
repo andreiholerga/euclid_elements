@@ -55,3 +55,11 @@ export {
   DAG,
   createDAG,
 } from './dag/dag.ts';
+export {
+  getRoots,
+  getLeaves,
+  topologicalSort,
+  getAncestors,
+  getDescendants,
+  getNodeDepths,
+} from './dag/dagQueries.ts';
