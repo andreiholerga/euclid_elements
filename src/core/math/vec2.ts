@@ -145,3 +145,77 @@ export function vec2Equals(a: Vec2, b: Vec2, tolerance: number = EPSILON): boole
   assertFiniteVec2(b);
   return approxEqual(a.x, b.x, tolerance) && approxEqual(a.y, b.y, tolerance);
 }
+
+/**
+ * Rotates point/vector `v` counter-clockwise by `angleRadians` around `pivot` (defaults to origin).
+ *
+ * @param v - Point or vector to rotate.
+ * @param angleRadians - Counter-clockwise rotation angle in radians.
+ * @param pivot - Center of rotation (defaults to `(0, 0)`).
+ * @returns Rotated {@link Vec2}.
+ * @throws {RangeError} If `v`, `pivot`, or `angleRadians` is non-finite.
+ */
+export function rotate(
+  v: Vec2,
+  angleRadians: number,
+  pivot: Vec2 = vec2(0, 0),
+): Vec2 {
+  assertFiniteVec2(v);
+  assertFiniteVec2(pivot);
+  if (!isFiniteNumber(angleRadians)) {
+    throw new RangeError('Rotation angle must be a finite number.');
+  }
+  const cos = Math.cos(angleRadians);
+  const sin = Math.sin(angleRadians);
+  const dx = v.x - pivot.x;
+  const dy = v.y - pivot.y;
+  return vec2(pivot.x + dx * cos - dy * sin, pivot.y + dx * sin + dy * cos);
+}
+
+/**
+ * Linearly interpolates between points `a` and `b` at parameter `t` (`a + t * (b - a)`).
+ *
+ * @param a - Start point (`t = 0`).
+ * @param b - End point (`t = 1`).
+ * @param t - Interpolation parameter.
+ * @returns Interpolated {@link Vec2}.
+ * @throws {RangeError} If `a`, `b`, or `t` is non-finite.
+ */
+export function lerp(a: Vec2, b: Vec2, t: number): Vec2 {
+  assertFiniteVec2(a);
+  assertFiniteVec2(b);
+  if (!isFiniteNumber(t)) {
+    throw new RangeError('Interpolation parameter t must be a finite number.');
+  }
+  return vec2(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t);
+}
+
+/**
+ * Computes the midpoint `0.5 * (a + b)` of points `a` and `b`.
+ *
+ * @param a - First endpoint.
+ * @param b - Second endpoint.
+ * @returns Midpoint {@link Vec2}.
+ * @throws {RangeError} If either endpoint is non-finite.
+ */
+export function midpoint(a: Vec2, b: Vec2): Vec2 {
+  return lerp(a, b, 0.5);
+}
+
+/**
+ * Computes the unsigned interior angle (in radians within `[0, Math.PI]`) between
+ * non-zero vectors `a` and `b`.
+ *
+ * @param a - First vector.
+ * @param b - Second vector.
+ * @returns Angle in radians within `[0, Math.PI]`.
+ * @throws {RangeError} If either vector is non-finite or zero-length (`<= EPSILON`).
+ */
+export function angleBetween(a: Vec2, b: Vec2): number {
+  assertFiniteVec2(a);
+  assertFiniteVec2(b);
+  if (length(a) <= EPSILON || length(b) <= EPSILON) {
+    throw new RangeError('Cannot compute angle for a zero-length vector.');
+  }
+  return Math.atan2(Math.abs(cross(a, b)), dot(a, b));
+}

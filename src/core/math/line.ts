@@ -1,12 +1,14 @@
 import { EPSILON, isFiniteNumber } from '../constants.ts';
 import {
   type Vec2,
+  add,
   assertFiniteVec2,
   cross,
   distance,
   dot,
   length,
   normalize,
+  scale,
   sub,
   vec2,
 } from './vec2.ts';
@@ -184,4 +186,32 @@ export function angleAtVertex(a: Vec2, vertex: Vec2, c: Vec2): number {
     throw new RangeError('Angle rays must have non-zero length.');
   }
   return Math.atan2(Math.abs(cross(va, vc)), dot(va, vc));
+}
+
+/**
+ * Orthogonally projects `point` onto the infinite line passing through `l`.
+ *
+ * @param l - Target line.
+ * @param point - Point to project.
+ * @returns Closest point on the infinite line `l`.
+ * @throws {RangeError} If `l` or `point` is invalid.
+ */
+export function projectPointOntoLine(l: Line, point: Vec2): Vec2 {
+  assertFiniteVec2(point);
+  const dir = lineDirection(l);
+  const t = dot(sub(point, l.p1), dir);
+  return add(l.p1, scale(dir, t));
+}
+
+/**
+ * Reflects `point` across the infinite line passing through `l`.
+ *
+ * @param l - Mirror line.
+ * @param point - Point to reflect.
+ * @returns Reflected {@link Vec2}.
+ * @throws {RangeError} If `l` or `point` is invalid.
+ */
+export function reflectPointAcrossLine(l: Line, point: Vec2): Vec2 {
+  const proj = projectPointOntoLine(l, point);
+  return sub(scale(proj, 2), point);
 }

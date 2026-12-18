@@ -1,14 +1,19 @@
 import { describe, expect, it } from 'vitest';
+import { approxEqual } from '../../../src/core/constants.ts';
 import {
   add,
+  angleBetween,
   cross,
   distance,
   dot,
   length,
   lengthSq,
+  lerp,
+  midpoint,
   negate,
   normalize,
   perp,
+  rotate,
   scale,
   sub,
   vec2,
@@ -59,5 +64,20 @@ describe('core/math/vec2', () => {
     expect(vec2Equals(vec2(0.1 + 0.2, 1), vec2(0.3, 1))).toBe(true);
     expect(vec2Equals(vec2(1, 2), vec2(1, 2.01), 0.05)).toBe(true);
     expect(vec2Equals(vec2(1, 2), vec2(1, 3))).toBe(false);
+  });
+
+  it('rotates, linearly interpolates, computes midpoints, and measures angleBetween', () => {
+    expect(vec2Equals(rotate(vec2(1, 0), Math.PI / 2), vec2(0, 1))).toBe(true);
+    expect(vec2Equals(rotate(vec2(3, 1), Math.PI, vec2(1, 1)), vec2(-1, 1))).toBe(true);
+    expect(() => rotate(vec2(1, 0), Number.NaN)).toThrow(RangeError);
+
+    expect(vec2Equals(lerp(vec2(0, 0), vec2(10, 20), 0.25), vec2(2.5, 5))).toBe(true);
+    expect(vec2Equals(midpoint(vec2(-2, 4), vec2(6, 10)), vec2(2, 7))).toBe(true);
+    expect(() => lerp(vec2(0, 0), vec2(1, 1), Number.NaN)).toThrow(RangeError);
+
+    expect(approxEqual(angleBetween(vec2(2, 0), vec2(0, 3)), Math.PI / 2)).toBe(true);
+    expect(approxEqual(angleBetween(vec2(1, 1), vec2(-2, -2)), Math.PI)).toBe(true);
+    expect(() => angleBetween(vec2(0, 0), vec2(1, 0))).toThrow(RangeError);
+    expect(() => angleBetween(vec2(1, 0), vec2(0, 0))).toThrow(RangeError);
   });
 });

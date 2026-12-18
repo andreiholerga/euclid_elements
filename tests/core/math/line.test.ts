@@ -9,6 +9,8 @@ import {
   line,
   lineDirection,
   lineLength,
+  projectPointOntoLine,
+  reflectPointAcrossLine,
   signedDistanceToLine,
   triangleArea,
 } from '../../../src/core/math/line.ts';
@@ -79,5 +81,16 @@ describe('core/math/line', () => {
 
     expect(() => angleAtVertex(vec2(0, 0), vec2(0, 0), vec2(1, 0))).toThrow(RangeError);
     expect(() => angleAtVertex(vec2(1, 0), vec2(0, 0), vec2(0, 0))).toThrow(RangeError);
+  });
+
+  it('projects and reflects points across a line', () => {
+    const diag = line(vec2(0, 0), vec2(3, 3));
+    const p = vec2(0, 4);
+    const proj = projectPointOntoLine(diag, p);
+    const refl = reflectPointAcrossLine(diag, p);
+
+    expect(vec2Equals(proj, vec2(2, 2))).toBe(true);
+    expect(vec2Equals(refl, vec2(4, 0))).toBe(true);
+    expect(isPointOnLine(diag, proj)).toBe(true);
   });
 });

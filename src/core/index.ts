@@ -21,6 +21,10 @@ export {
   normalize,
   perp,
   vec2Equals,
+  rotate,
+  lerp,
+  midpoint,
+  angleBetween,
 } from './math/vec2.ts';
 export {
   type Circle,
@@ -65,6 +69,8 @@ export {
   areCollinear,
   triangleArea,
   angleAtVertex,
+  projectPointOntoLine,
+  reflectPointAcrossLine,
 } from './math/line.ts';
 export {
   type DagNode,
