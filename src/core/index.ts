@@ -36,10 +36,23 @@ export {
   type CircleIntersectionResult,
   type LineCircleIntersectionKind,
   type LineCircleIntersectionResult,
+  type LineIntersectionKind,
+  type LineIntersectionResult,
   extendSegment,
   intersectCircles,
   intersectLineCircle,
+  intersectLines,
 } from './math/intersections.ts';
+export {
+  type Mat2,
+  assertFiniteMat2,
+  mat2,
+  determinant,
+  mulMat2Vec2,
+  mulMat2,
+  inverse,
+  solveLinear2x2,
+} from './math/mat2.ts';
 export {
   type Line,
   assertValidLine,

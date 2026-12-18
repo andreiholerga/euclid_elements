@@ -5,6 +5,7 @@ import {
   extendSegment,
   intersectCircles,
   intersectLineCircle,
+  intersectLines,
 } from '../../../src/core/math/intersections.ts';
 import { areCollinear, isPointOnLine, line, lineLength } from '../../../src/core/math/line.ts';
 import { distance, vec2, vec2Equals } from '../../../src/core/math/vec2.ts';
@@ -128,5 +129,23 @@ describe('core/math/intersections', () => {
 
     expect(() => intersectLineCircle(line(vec2(0, 0), vec2(1, 0)), c, -1)).toThrow(RangeError);
     expect(() => intersectLineCircle(line(vec2(0, 0), vec2(1, 0)), c, Number.NaN)).toThrow(RangeError);
+  });
+
+  it('computes line-line intersections for intersecting, parallel, and coincident lines', () => {
+    const l1 = line(vec2(0, 0), vec2(4, 4));
+    const l2 = line(vec2(0, 4), vec2(4, 0));
+    const hit = intersectLines(l1, l2);
+    expect(hit.kind).toBe('intersecting');
+    expect(hit.point).not.toBeNull();
+    expect(vec2Equals(hit.point!, vec2(2, 2))).toBe(true);
+
+    const parallel = intersectLines(line(vec2(0, 0), vec2(2, 2)), line(vec2(0, 2), vec2(2, 4)));
+    expect(parallel).toEqual({ kind: 'none', point: null });
+
+    const coincident = intersectLines(line(vec2(0, 0), vec2(2, 2)), line(vec2(5, 5), vec2(8, 8)));
+    expect(coincident).toEqual({ kind: 'coincident', point: null });
+
+    expect(() => intersectLines(l1, l2, -1)).toThrow(RangeError);
+    expect(() => intersectLines(l1, l2, Number.NaN)).toThrow(RangeError);
   });
 });

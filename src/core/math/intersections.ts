@@ -1,6 +1,7 @@
 import { EPSILON, approxEqual, isFiniteNumber } from '../constants.ts';
 import { type Circle, assertValidCircle } from './circle.ts';
-import { type Line, assertValidLine, line, lineDirection } from './line.ts';
+import { type Line, assertValidLine, distanceToLine, line, lineDirection } from './line.ts';
+import { determinant, mat2, solveLinear2x2 } from './mat2.ts';
 import { type Vec2, add, distance, dot, length, perp, scale, sub } from './vec2.ts';
 
 /**
@@ -36,6 +37,23 @@ export type LineCircleIntersectionKind = 'none' | 'tangent' | 'two';
 export interface LineCircleIntersectionResult {
   readonly kind: LineCircleIntersectionKind;
   readonly points: readonly Vec2[];
+}
+
+/**
+ * Classification of the intersection between two infinite Euclidean lines.
+ *
+ * - `'none'`: Distinct parallel lines (0 points).
+ * - `'intersecting'`: Lines meet at a unique point.
+ * - `'coincident'`: Same infinite line (infinite overlap; `point` is `null`).
+ */
+export type LineIntersectionKind = 'none' | 'intersecting' | 'coincident';
+
+/**
+ * Result returned by {@link intersectLines}.
+ */
+export interface LineIntersectionResult {
+  readonly kind: LineIntersectionKind;
+  readonly point: Vec2 | null;
 }
 
 /**
@@ -157,4 +175,41 @@ export function intersectLineCircle(
   const p1 = add(closest, scale(dir, -h));
   const p2 = add(closest, scale(dir, h));
   return Object.freeze({ kind: 'two', points: Object.freeze([p1, p2]) });
+}
+
+/**
+ * Computes the intersection of two infinite Euclidean lines passing through `l1` and `l2`
+ * using the 2×2 linear system solver {@link solveLinear2x2}.
+ *
+ * @param l1 - First line.
+ * @param l2 - Second line.
+ * @param tolerance - Tolerance for parallel/coincident detection (defaults to {@link EPSILON}).
+ * @returns Frozen {@link LineIntersectionResult}.
+ * @throws {RangeError} If either line or `tolerance` is invalid.
+ */
+export function intersectLines(
+  l1: Line,
+  l2: Line,
+  tolerance: number = EPSILON,
+): LineIntersectionResult {
+  assertValidLine(l1);
+  assertValidLine(l2);
+  if (!isFiniteNumber(tolerance) || tolerance < 0) {
+    throw new RangeError('Tolerance must be a finite non-negative number.');
+  }
+
+  const u1 = lineDirection(l1);
+  const u2 = lineDirection(l2);
+  const system = mat2(u1.x, -u2.x, u1.y, -u2.y);
+
+  if (Math.abs(determinant(system)) <= tolerance) {
+    if (distanceToLine(l1, l2.p1) <= tolerance) {
+      return Object.freeze({ kind: 'coincident', point: null });
+    }
+    return Object.freeze({ kind: 'none', point: null });
+  }
+
+  const params = solveLinear2x2(system, sub(l2.p1, l1.p1), tolerance);
+  const point = add(l1.p1, scale(u1, params.x));
+  return Object.freeze({ kind: 'intersecting', point });
 }
