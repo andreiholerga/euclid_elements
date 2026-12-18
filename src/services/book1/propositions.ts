@@ -1,6 +1,13 @@
 import { type DAG, vec2 } from '../../core/index.ts';
 import { type ProofDefinition } from '../proofTypes.ts';
 import { validateBookCatalogue } from '../validation.ts';
+import {
+  PROP_I_4,
+  PROP_I_5,
+  PROP_I_6,
+  PROP_I_7,
+  PROP_I_8,
+} from './congruenceProps.ts';
 import { BOOK1_FOUNDATIONS } from './foundations.ts';
 
 /**
@@ -583,6 +590,8 @@ export const PROP_I_3: ProofDefinition = Object.freeze<ProofDefinition>({
   ],
 });
 
+export { PROP_I_4, PROP_I_5, PROP_I_6, PROP_I_7, PROP_I_8 };
+
 /**
  * Encoded Book I Propositions (incrementally expanded across Days 4–9).
  */
@@ -590,6 +599,11 @@ export const BOOK1_PROPOSITIONS: readonly ProofDefinition[] = Object.freeze([
   PROP_I_1,
   PROP_I_2,
   PROP_I_3,
+  PROP_I_4,
+  PROP_I_5,
+  PROP_I_6,
+  PROP_I_7,
+  PROP_I_8,
 ]);
 
 /**

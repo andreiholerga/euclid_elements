@@ -304,6 +304,36 @@ describe('services/proofEngine', () => {
       expect(vec2Equals(lcRes.finalScene.points.S1.coords, vec2(-3, 0))).toBe(true);
       expect(vec2Equals(lcRes.finalScene.points.S2.coords, vec2(3, 0))).toBe(true);
     }
+
+    const linesProof: ProofDefinition = {
+      id: 'T.ll',
+      title: 'Line-line intersection',
+      statement: 'Intersect two non-parallel lines.',
+      category: 'proposition',
+      prerequisites: [],
+      steps: [
+        { id: '1', type: 'DEFINE_POINT', pointId: 'A', label: 'A', coords: vec2(0, 0), description: 'A' },
+        { id: '2', type: 'DEFINE_POINT', pointId: 'B', label: 'B', coords: vec2(4, 4), description: 'B' },
+        { id: '3', type: 'DEFINE_POINT', pointId: 'C', label: 'C', coords: vec2(0, 4), description: 'C' },
+        { id: '4', type: 'DEFINE_POINT', pointId: 'D', label: 'D', coords: vec2(4, 0), description: 'D' },
+        { id: '5', type: 'DRAW_SEGMENT', segmentId: 'AB', fromPointId: 'A', toPointId: 'B', description: 'AB' },
+        { id: '6', type: 'DRAW_SEGMENT', segmentId: 'CD', fromPointId: 'C', toPointId: 'D', description: 'CD' },
+        {
+          id: '7',
+          type: 'INTERSECT_LINES',
+          segment1Id: 'AB',
+          segment2Id: 'CD',
+          pointId: 'X',
+          label: 'X',
+          description: 'Intersection X.',
+        },
+      ],
+    };
+    const llRes = executeProof(linesProof);
+    expect(llRes.ok).toBe(true);
+    if (llRes.ok) {
+      expect(vec2Equals(llRes.finalScene.points.X.coords, vec2(2, 2))).toBe(true);
+    }
   });
 
   it('returns structured errors instead of crashing on invalid proof metadata or DSL mistakes', () => {
@@ -507,8 +537,8 @@ describe('services/proofEngine', () => {
         ],
       },
       {
-        id: 'lines-pending',
-        title: 'Lines pending',
+        id: 'lines-parallel',
+        title: 'Lines parallel',
         statement: '',
         category: 'proposition',
         prerequisites: [],
@@ -516,16 +546,17 @@ describe('services/proofEngine', () => {
           { id: '1', type: 'DEFINE_POINT', pointId: 'A', label: 'A', coords: vec2(0, 0), description: 'A' },
           { id: '2', type: 'DEFINE_POINT', pointId: 'B', label: 'B', coords: vec2(2, 0), description: 'B' },
           { id: '3', type: 'DEFINE_POINT', pointId: 'C', label: 'C', coords: vec2(0, 2), description: 'C' },
-          { id: '4', type: 'DRAW_SEGMENT', segmentId: 'AB', fromPointId: 'A', toPointId: 'B', description: 'AB' },
-          { id: '5', type: 'DRAW_SEGMENT', segmentId: 'AC', fromPointId: 'A', toPointId: 'C', description: 'AC' },
+          { id: '4', type: 'DEFINE_POINT', pointId: 'D', label: 'D', coords: vec2(2, 2), description: 'D' },
+          { id: '5', type: 'DRAW_SEGMENT', segmentId: 'AB', fromPointId: 'A', toPointId: 'B', description: 'AB' },
+          { id: '6', type: 'DRAW_SEGMENT', segmentId: 'CD', fromPointId: 'C', toPointId: 'D', description: 'CD' },
           {
-            id: '6',
+            id: '7',
             type: 'INTERSECT_LINES',
             segment1Id: 'AB',
-            segment2Id: 'AC',
+            segment2Id: 'CD',
             pointId: 'P',
             label: 'P',
-            description: 'Intersect lines.',
+            description: 'Parallel lines.',
           },
         ],
       },

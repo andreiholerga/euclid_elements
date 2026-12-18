@@ -7,6 +7,7 @@ import {
   distance,
   intersectCircles,
   intersectLineCircle,
+  intersectLines,
   line,
   vec2,
 } from '../core/index.ts';
@@ -194,9 +195,21 @@ function applyInstruction(
     case 'INTERSECT_LINES': {
       requireUniquePointId(scene, step.pointId);
       requireNonEmptyId(step.label, 'Point label');
-      requireSegment(scene, step.segment1Id);
-      requireSegment(scene, step.segment2Id);
-      throw new Error('INTERSECT_LINES requires core intersectLines support.');
+      const seg1 = requireSegment(scene, step.segment1Id);
+      const seg2 = requireSegment(scene, step.segment2Id);
+      const intersection = intersectLines(seg1.line, seg2.line);
+      if (intersection.kind !== 'intersecting') {
+        throw new Error(
+          `Lines "${step.segment1Id}" and "${step.segment2Id}" are parallel or coincident.`,
+        );
+      }
+      scene.points[step.pointId] = Object.freeze({
+        id: step.pointId,
+        label: step.label,
+        coords: intersection.point!,
+        draggable: false,
+      });
+      return;
     }
 
     case 'HIGHLIGHT_POLYGON': {
