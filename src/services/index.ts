@@ -45,6 +45,8 @@ export {
 } from './book1/foundations.ts';
 export {
   PROP_I_1,
+  PROP_I_2,
+  PROP_I_3,
   BOOK1_PROPOSITIONS,
   BOOK1_CATALOG,
   buildBook1DAG,

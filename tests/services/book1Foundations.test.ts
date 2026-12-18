@@ -29,7 +29,7 @@ describe('services/book1/foundations & Proposition I.1', () => {
     expect(BOOK1_POSTULATES).toHaveLength(5);
     expect(BOOK1_COMMON_NOTIONS).toHaveLength(5);
     expect(BOOK1_FOUNDATIONS).toHaveLength(17);
-    expect(BOOK1_PROPOSITIONS).toEqual([PROP_I_1]);
+    expect(BOOK1_PROPOSITIONS).toContain(PROP_I_1);
 
     for (const entry of BOOK1_FOUNDATIONS) {
       expect(validateProofDefinition(entry).valid).toBe(true);

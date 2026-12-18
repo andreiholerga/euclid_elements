@@ -6,6 +6,7 @@ import {
   circleFromPoints,
   distance,
   intersectCircles,
+  intersectLineCircle,
   line,
   vec2,
 } from '../core/index.ts';
@@ -167,9 +168,27 @@ function applyInstruction(
     case 'INTERSECT_LINE_CIRCLE': {
       requireUniquePointId(scene, step.pointId);
       requireNonEmptyId(step.label, 'Point label');
-      requireSegment(scene, step.segmentId);
-      requireCircle(scene, step.circleId);
-      throw new Error('INTERSECT_LINE_CIRCLE requires core intersectLineCircle support.');
+      const seg = requireSegment(scene, step.segmentId);
+      const circ = requireCircle(scene, step.circleId);
+      const intersection = intersectLineCircle(seg.line, circ.circle);
+      if (intersection.kind === 'none') {
+        throw new Error(
+          `Line "${step.segmentId}" and circle "${step.circleId}" do not intersect.`,
+        );
+      }
+      if (intersection.kind === 'tangent' && step.pick === 'second') {
+        throw new Error(
+          `Line "${step.segmentId}" and circle "${step.circleId}" are tangent (only 1 point available).`,
+        );
+      }
+      const chosen = step.pick === 'first' ? intersection.points[0] : intersection.points[1];
+      scene.points[step.pointId] = Object.freeze({
+        id: step.pointId,
+        label: step.label,
+        coords: chosen,
+        draggable: false,
+      });
+      return;
     }
 
     case 'INTERSECT_LINES': {

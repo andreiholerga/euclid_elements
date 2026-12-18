@@ -249,6 +249,61 @@ describe('services/proofEngine', () => {
     if (tanRes.ok) {
       expect(vec2Equals(tanRes.finalScene.points.T.coords, vec2(2, 0))).toBe(true);
     }
+
+    const lineCircleProof: ProofDefinition = {
+      id: 'T.lc',
+      title: 'Line-circle intersection',
+      statement: 'Tangent and secant line-circle picks.',
+      category: 'proposition',
+      prerequisites: [],
+      steps: [
+        { id: '1', type: 'DEFINE_POINT', pointId: 'O', label: 'O', coords: vec2(0, 0), description: 'O' },
+        { id: '2', type: 'DEFINE_POINT', pointId: 'R', label: 'R', coords: vec2(0, 3), description: 'R' },
+        { id: '3', type: 'DEFINE_POINT', pointId: 'A', label: 'A', coords: vec2(-2, 3), description: 'A' },
+        { id: '4', type: 'DEFINE_POINT', pointId: 'B', label: 'B', coords: vec2(2, 3), description: 'B' },
+        { id: '5', type: 'DRAW_CIRCLE', circleId: 'c1', centerPointId: 'O', radiusPointId: 'R', description: 'c1' },
+        { id: '6', type: 'DRAW_SEGMENT', segmentId: 'tan', fromPointId: 'A', toPointId: 'B', description: 'tan' },
+        {
+          id: '7',
+          type: 'INTERSECT_LINE_CIRCLE',
+          segmentId: 'tan',
+          circleId: 'c1',
+          pointId: 'T',
+          label: 'T',
+          pick: 'first',
+          description: 'Tangent point T.',
+        },
+        { id: '8', type: 'DEFINE_POINT', pointId: 'P', label: 'P', coords: vec2(-2, 0), description: 'P' },
+        { id: '9', type: 'DRAW_SEGMENT', segmentId: 'sec', fromPointId: 'P', toPointId: 'O', description: 'sec' },
+        {
+          id: '10',
+          type: 'INTERSECT_LINE_CIRCLE',
+          segmentId: 'sec',
+          circleId: 'c1',
+          pointId: 'S1',
+          label: 'S1',
+          pick: 'first',
+          description: 'First secant point.',
+        },
+        {
+          id: '11',
+          type: 'INTERSECT_LINE_CIRCLE',
+          segmentId: 'sec',
+          circleId: 'c1',
+          pointId: 'S2',
+          label: 'S2',
+          pick: 'second',
+          description: 'Second secant point.',
+        },
+      ],
+    };
+    const lcRes = executeProof(lineCircleProof);
+    expect(lcRes.ok).toBe(true);
+    if (lcRes.ok) {
+      expect(vec2Equals(lcRes.finalScene.points.T.coords, vec2(0, 3))).toBe(true);
+      expect(vec2Equals(lcRes.finalScene.points.S1.coords, vec2(-3, 0))).toBe(true);
+      expect(vec2Equals(lcRes.finalScene.points.S2.coords, vec2(3, 0))).toBe(true);
+    }
   });
 
   it('returns structured errors instead of crashing on invalid proof metadata or DSL mistakes', () => {
@@ -402,25 +457,52 @@ describe('services/proofEngine', () => {
         ],
       },
       {
-        id: 'line-circle-pending',
-        title: 'Line circle pending',
+        id: 'line-circle-none',
+        title: 'Line circle none',
         statement: '',
         category: 'proposition',
         prerequisites: [],
         steps: [
-          { id: '1', type: 'DEFINE_POINT', pointId: 'A', label: 'A', coords: vec2(0, 0), description: 'A' },
-          { id: '2', type: 'DEFINE_POINT', pointId: 'B', label: 'B', coords: vec2(2, 0), description: 'B' },
-          { id: '3', type: 'DRAW_SEGMENT', segmentId: 'AB', fromPointId: 'A', toPointId: 'B', description: 'AB' },
-          { id: '4', type: 'DRAW_CIRCLE', circleId: 'c1', centerPointId: 'A', radiusPointId: 'B', description: 'c1' },
+          { id: '1', type: 'DEFINE_POINT', pointId: 'O', label: 'O', coords: vec2(0, 0), description: 'O' },
+          { id: '2', type: 'DEFINE_POINT', pointId: 'R', label: 'R', coords: vec2(1, 0), description: 'R' },
+          { id: '3', type: 'DEFINE_POINT', pointId: 'A', label: 'A', coords: vec2(0, 5), description: 'A' },
+          { id: '4', type: 'DEFINE_POINT', pointId: 'B', label: 'B', coords: vec2(2, 5), description: 'B' },
+          { id: '5', type: 'DRAW_SEGMENT', segmentId: 'AB', fromPointId: 'A', toPointId: 'B', description: 'AB' },
+          { id: '6', type: 'DRAW_CIRCLE', circleId: 'c1', centerPointId: 'O', radiusPointId: 'R', description: 'c1' },
           {
-            id: '5',
+            id: '7',
             type: 'INTERSECT_LINE_CIRCLE',
             segmentId: 'AB',
             circleId: 'c1',
             pointId: 'P',
             label: 'P',
             pick: 'first',
-            description: 'Line circle.',
+            description: 'Disjoint line and circle.',
+          },
+        ],
+      },
+      {
+        id: 'line-circle-tangent-second',
+        title: 'Line circle tangent second',
+        statement: '',
+        category: 'proposition',
+        prerequisites: [],
+        steps: [
+          { id: '1', type: 'DEFINE_POINT', pointId: 'O', label: 'O', coords: vec2(0, 0), description: 'O' },
+          { id: '2', type: 'DEFINE_POINT', pointId: 'R', label: 'R', coords: vec2(0, 2), description: 'R' },
+          { id: '3', type: 'DEFINE_POINT', pointId: 'A', label: 'A', coords: vec2(-2, 2), description: 'A' },
+          { id: '4', type: 'DEFINE_POINT', pointId: 'B', label: 'B', coords: vec2(2, 2), description: 'B' },
+          { id: '5', type: 'DRAW_SEGMENT', segmentId: 'AB', fromPointId: 'A', toPointId: 'B', description: 'AB' },
+          { id: '6', type: 'DRAW_CIRCLE', circleId: 'c1', centerPointId: 'O', radiusPointId: 'R', description: 'c1' },
+          {
+            id: '7',
+            type: 'INTERSECT_LINE_CIRCLE',
+            segmentId: 'AB',
+            circleId: 'c1',
+            pointId: 'P',
+            label: 'P',
+            pick: 'second',
+            description: 'Tangent has only 1 point.',
           },
         ],
       },
