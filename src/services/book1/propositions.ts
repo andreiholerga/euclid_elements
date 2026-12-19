@@ -2,6 +2,14 @@ import { type DAG, vec2 } from '../../core/index.ts';
 import { type ProofDefinition } from '../proofTypes.ts';
 import { validateBookCatalogue } from '../validation.ts';
 import {
+  PROP_I_13,
+  PROP_I_14,
+  PROP_I_15,
+  PROP_I_16,
+  PROP_I_22,
+  PROP_I_23,
+} from './angleTriangleProps.ts';
+import {
   PROP_I_9,
   PROP_I_10,
   PROP_I_11,
@@ -606,6 +614,12 @@ export {
   PROP_I_10,
   PROP_I_11,
   PROP_I_12,
+  PROP_I_13,
+  PROP_I_14,
+  PROP_I_15,
+  PROP_I_16,
+  PROP_I_22,
+  PROP_I_23,
 };
 
 /**
@@ -624,6 +638,12 @@ export const BOOK1_PROPOSITIONS: readonly ProofDefinition[] = Object.freeze([
   PROP_I_10,
   PROP_I_11,
   PROP_I_12,
+  PROP_I_13,
+  PROP_I_14,
+  PROP_I_15,
+  PROP_I_16,
+  PROP_I_22,
+  PROP_I_23,
 ]);
 
 /**
