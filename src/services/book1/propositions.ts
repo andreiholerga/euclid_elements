@@ -24,6 +24,11 @@ import {
   PROP_I_32,
 } from './parallelProps.ts';
 import {
+  PROP_I_46,
+  PROP_I_47,
+  PROP_I_48,
+} from './pythagorasProps.ts';
+import {
   PROP_I_4,
   PROP_I_5,
   PROP_I_6,
@@ -634,6 +639,9 @@ export {
   PROP_I_30,
   PROP_I_31,
   PROP_I_32,
+  PROP_I_46,
+  PROP_I_47,
+  PROP_I_48,
 };
 
 /**
@@ -664,6 +672,9 @@ export const BOOK1_PROPOSITIONS: readonly ProofDefinition[] = Object.freeze([
   PROP_I_30,
   PROP_I_31,
   PROP_I_32,
+  PROP_I_46,
+  PROP_I_47,
+  PROP_I_48,
 ]);
 
 /**
