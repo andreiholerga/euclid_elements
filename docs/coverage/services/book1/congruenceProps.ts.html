@@ -1,0 +1,580 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for services/book1/congruenceProps.ts</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../prettify.css" />
+    <link rel="stylesheet" href="../../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../../favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../../sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+    
+<body>
+<div class='wrapper'>
+    <div class='pad1'>
+        <h1><a href="../../index.html">All files</a> / <a href="index.html">services/book1</a> congruenceProps.ts</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>139/139</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>0/0</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>0/0</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>139/139</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line high'></div>
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a>
+<a name='L3'></a><a href='#L3'>3</a>
+<a name='L4'></a><a href='#L4'>4</a>
+<a name='L5'></a><a href='#L5'>5</a>
+<a name='L6'></a><a href='#L6'>6</a>
+<a name='L7'></a><a href='#L7'>7</a>
+<a name='L8'></a><a href='#L8'>8</a>
+<a name='L9'></a><a href='#L9'>9</a>
+<a name='L10'></a><a href='#L10'>10</a>
+<a name='L11'></a><a href='#L11'>11</a>
+<a name='L12'></a><a href='#L12'>12</a>
+<a name='L13'></a><a href='#L13'>13</a>
+<a name='L14'></a><a href='#L14'>14</a>
+<a name='L15'></a><a href='#L15'>15</a>
+<a name='L16'></a><a href='#L16'>16</a>
+<a name='L17'></a><a href='#L17'>17</a>
+<a name='L18'></a><a href='#L18'>18</a>
+<a name='L19'></a><a href='#L19'>19</a>
+<a name='L20'></a><a href='#L20'>20</a>
+<a name='L21'></a><a href='#L21'>21</a>
+<a name='L22'></a><a href='#L22'>22</a>
+<a name='L23'></a><a href='#L23'>23</a>
+<a name='L24'></a><a href='#L24'>24</a>
+<a name='L25'></a><a href='#L25'>25</a>
+<a name='L26'></a><a href='#L26'>26</a>
+<a name='L27'></a><a href='#L27'>27</a>
+<a name='L28'></a><a href='#L28'>28</a>
+<a name='L29'></a><a href='#L29'>29</a>
+<a name='L30'></a><a href='#L30'>30</a>
+<a name='L31'></a><a href='#L31'>31</a>
+<a name='L32'></a><a href='#L32'>32</a>
+<a name='L33'></a><a href='#L33'>33</a>
+<a name='L34'></a><a href='#L34'>34</a>
+<a name='L35'></a><a href='#L35'>35</a>
+<a name='L36'></a><a href='#L36'>36</a>
+<a name='L37'></a><a href='#L37'>37</a>
+<a name='L38'></a><a href='#L38'>38</a>
+<a name='L39'></a><a href='#L39'>39</a>
+<a name='L40'></a><a href='#L40'>40</a>
+<a name='L41'></a><a href='#L41'>41</a>
+<a name='L42'></a><a href='#L42'>42</a>
+<a name='L43'></a><a href='#L43'>43</a>
+<a name='L44'></a><a href='#L44'>44</a>
+<a name='L45'></a><a href='#L45'>45</a>
+<a name='L46'></a><a href='#L46'>46</a>
+<a name='L47'></a><a href='#L47'>47</a>
+<a name='L48'></a><a href='#L48'>48</a>
+<a name='L49'></a><a href='#L49'>49</a>
+<a name='L50'></a><a href='#L50'>50</a>
+<a name='L51'></a><a href='#L51'>51</a>
+<a name='L52'></a><a href='#L52'>52</a>
+<a name='L53'></a><a href='#L53'>53</a>
+<a name='L54'></a><a href='#L54'>54</a>
+<a name='L55'></a><a href='#L55'>55</a>
+<a name='L56'></a><a href='#L56'>56</a>
+<a name='L57'></a><a href='#L57'>57</a>
+<a name='L58'></a><a href='#L58'>58</a>
+<a name='L59'></a><a href='#L59'>59</a>
+<a name='L60'></a><a href='#L60'>60</a>
+<a name='L61'></a><a href='#L61'>61</a>
+<a name='L62'></a><a href='#L62'>62</a>
+<a name='L63'></a><a href='#L63'>63</a>
+<a name='L64'></a><a href='#L64'>64</a>
+<a name='L65'></a><a href='#L65'>65</a>
+<a name='L66'></a><a href='#L66'>66</a>
+<a name='L67'></a><a href='#L67'>67</a>
+<a name='L68'></a><a href='#L68'>68</a>
+<a name='L69'></a><a href='#L69'>69</a>
+<a name='L70'></a><a href='#L70'>70</a>
+<a name='L71'></a><a href='#L71'>71</a>
+<a name='L72'></a><a href='#L72'>72</a>
+<a name='L73'></a><a href='#L73'>73</a>
+<a name='L74'></a><a href='#L74'>74</a>
+<a name='L75'></a><a href='#L75'>75</a>
+<a name='L76'></a><a href='#L76'>76</a>
+<a name='L77'></a><a href='#L77'>77</a>
+<a name='L78'></a><a href='#L78'>78</a>
+<a name='L79'></a><a href='#L79'>79</a>
+<a name='L80'></a><a href='#L80'>80</a>
+<a name='L81'></a><a href='#L81'>81</a>
+<a name='L82'></a><a href='#L82'>82</a>
+<a name='L83'></a><a href='#L83'>83</a>
+<a name='L84'></a><a href='#L84'>84</a>
+<a name='L85'></a><a href='#L85'>85</a>
+<a name='L86'></a><a href='#L86'>86</a>
+<a name='L87'></a><a href='#L87'>87</a>
+<a name='L88'></a><a href='#L88'>88</a>
+<a name='L89'></a><a href='#L89'>89</a>
+<a name='L90'></a><a href='#L90'>90</a>
+<a name='L91'></a><a href='#L91'>91</a>
+<a name='L92'></a><a href='#L92'>92</a>
+<a name='L93'></a><a href='#L93'>93</a>
+<a name='L94'></a><a href='#L94'>94</a>
+<a name='L95'></a><a href='#L95'>95</a>
+<a name='L96'></a><a href='#L96'>96</a>
+<a name='L97'></a><a href='#L97'>97</a>
+<a name='L98'></a><a href='#L98'>98</a>
+<a name='L99'></a><a href='#L99'>99</a>
+<a name='L100'></a><a href='#L100'>100</a>
+<a name='L101'></a><a href='#L101'>101</a>
+<a name='L102'></a><a href='#L102'>102</a>
+<a name='L103'></a><a href='#L103'>103</a>
+<a name='L104'></a><a href='#L104'>104</a>
+<a name='L105'></a><a href='#L105'>105</a>
+<a name='L106'></a><a href='#L106'>106</a>
+<a name='L107'></a><a href='#L107'>107</a>
+<a name='L108'></a><a href='#L108'>108</a>
+<a name='L109'></a><a href='#L109'>109</a>
+<a name='L110'></a><a href='#L110'>110</a>
+<a name='L111'></a><a href='#L111'>111</a>
+<a name='L112'></a><a href='#L112'>112</a>
+<a name='L113'></a><a href='#L113'>113</a>
+<a name='L114'></a><a href='#L114'>114</a>
+<a name='L115'></a><a href='#L115'>115</a>
+<a name='L116'></a><a href='#L116'>116</a>
+<a name='L117'></a><a href='#L117'>117</a>
+<a name='L118'></a><a href='#L118'>118</a>
+<a name='L119'></a><a href='#L119'>119</a>
+<a name='L120'></a><a href='#L120'>120</a>
+<a name='L121'></a><a href='#L121'>121</a>
+<a name='L122'></a><a href='#L122'>122</a>
+<a name='L123'></a><a href='#L123'>123</a>
+<a name='L124'></a><a href='#L124'>124</a>
+<a name='L125'></a><a href='#L125'>125</a>
+<a name='L126'></a><a href='#L126'>126</a>
+<a name='L127'></a><a href='#L127'>127</a>
+<a name='L128'></a><a href='#L128'>128</a>
+<a name='L129'></a><a href='#L129'>129</a>
+<a name='L130'></a><a href='#L130'>130</a>
+<a name='L131'></a><a href='#L131'>131</a>
+<a name='L132'></a><a href='#L132'>132</a>
+<a name='L133'></a><a href='#L133'>133</a>
+<a name='L134'></a><a href='#L134'>134</a>
+<a name='L135'></a><a href='#L135'>135</a>
+<a name='L136'></a><a href='#L136'>136</a>
+<a name='L137'></a><a href='#L137'>137</a>
+<a name='L138'></a><a href='#L138'>138</a>
+<a name='L139'></a><a href='#L139'>139</a>
+<a name='L140'></a><a href='#L140'>140</a>
+<a name='L141'></a><a href='#L141'>141</a>
+<a name='L142'></a><a href='#L142'>142</a>
+<a name='L143'></a><a href='#L143'>143</a>
+<a name='L144'></a><a href='#L144'>144</a>
+<a name='L145'></a><a href='#L145'>145</a>
+<a name='L146'></a><a href='#L146'>146</a>
+<a name='L147'></a><a href='#L147'>147</a>
+<a name='L148'></a><a href='#L148'>148</a>
+<a name='L149'></a><a href='#L149'>149</a>
+<a name='L150'></a><a href='#L150'>150</a>
+<a name='L151'></a><a href='#L151'>151</a>
+<a name='L152'></a><a href='#L152'>152</a>
+<a name='L153'></a><a href='#L153'>153</a>
+<a name='L154'></a><a href='#L154'>154</a>
+<a name='L155'></a><a href='#L155'>155</a>
+<a name='L156'></a><a href='#L156'>156</a>
+<a name='L157'></a><a href='#L157'>157</a>
+<a name='L158'></a><a href='#L158'>158</a>
+<a name='L159'></a><a href='#L159'>159</a>
+<a name='L160'></a><a href='#L160'>160</a>
+<a name='L161'></a><a href='#L161'>161</a>
+<a name='L162'></a><a href='#L162'>162</a>
+<a name='L163'></a><a href='#L163'>163</a>
+<a name='L164'></a><a href='#L164'>164</a>
+<a name='L165'></a><a href='#L165'>165</a>
+<a name='L166'></a><a href='#L166'>166</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { vec2 } from '../../core/index.ts';
+import { type ProofDefinition } from '../proofTypes.ts';
+&nbsp;
+/**
+ * Euclid's *Elements*, Book I, Proposition 4:
+ * Side-Angle-Side (SAS) triangle congruence.
+ */
+export const PROP_I_4: ProofDefinition = Object.freeze&lt;ProofDefinition&gt;({
+  id: 'I.4',
+  title: 'Proposition I.4 — SAS Triangle Congruence',
+  statement:
+    'If two triangles have the two sides equal to two sides respectively, and have the angles contained by the equal straight lines equal, then they also have the base equal to the base, the triangle equals the triangle, and the remaining angles equal the remaining angles respectively.',
+  category: 'proposition',
+  prerequisites: ['Def.4', 'Def.20', 'Post.1', 'CN.4'],
+  steps: [
+    { id: 'i4-s1', type: 'DEFINE_POINT', pointId: 'A', label: 'A', coords: vec2(-4, -1), description: 'Vertex A of first triangle ABC.' },
+    { id: 'i4-s2', type: 'DEFINE_POINT', pointId: 'B', label: 'B', coords: vec2(-1, -1), description: 'Vertex B of first triangle ABC.' },
+    { id: 'i4-s3', type: 'DEFINE_POINT', pointId: 'C', label: 'C', coords: vec2(-3, 1.5), description: 'Vertex C of first triangle ABC.' },
+    { id: 'i4-s4', type: 'DEFINE_POINT', pointId: 'D', label: 'D', coords: vec2(2, -1), description: 'Vertex D of second triangle DEF.' },
+    { id: 'i4-s5', type: 'DEFINE_POINT', pointId: 'E', label: 'E', coords: vec2(2, 2), description: 'Vertex E of second triangle DEF (|DE| = |AB|).' },
+    { id: 'i4-s6', type: 'DEFINE_POINT', pointId: 'F', label: 'F', coords: vec2(-0.5, 0), description: 'Vertex F of second triangle DEF (|DF| = |AC|, ∠EDF = ∠BAC).' },
+    { id: 'i4-s7', type: 'DRAW_SEGMENT', segmentId: 'AB', fromPointId: 'A', toPointId: 'B', description: 'Draw side AB.', justification: 'Postulate 1', dependsOnNodeId: 'Post.1' },
+    { id: 'i4-s8', type: 'DRAW_SEGMENT', segmentId: 'AC', fromPointId: 'A', toPointId: 'C', description: 'Draw side AC.', justification: 'Postulate 1', dependsOnNodeId: 'Post.1' },
+    { id: 'i4-s9', type: 'DRAW_SEGMENT', segmentId: 'BC', fromPointId: 'B', toPointId: 'C', description: 'Draw base BC.', justification: 'Postulate 1', dependsOnNodeId: 'Post.1' },
+    { id: 'i4-s10', type: 'DRAW_SEGMENT', segmentId: 'DE', fromPointId: 'D', toPointId: 'E', description: 'Draw side DE equal to AB.' },
+    { id: 'i4-s11', type: 'DRAW_SEGMENT', segmentId: 'DF', fromPointId: 'D', toPointId: 'F', description: 'Draw side DF equal to AC.' },
+    { id: 'i4-s12', type: 'DRAW_SEGMENT', segmentId: 'EF', fromPointId: 'E', toPointId: 'F', description: 'Draw base EF.' },
+    { id: 'i4-s13', type: 'HIGHLIGHT_POLYGON', polygonId: 'triABC', vertexPointIds: ['A', 'B', 'C'], description: 'Highlight triangle ABC.', justification: 'Common Notion 4', dependsOnNodeId: 'CN.4' },
+    { id: 'i4-s14', type: 'HIGHLIGHT_POLYGON', polygonId: 'triDEF', vertexPointIds: ['D', 'E', 'F'], fillColor: 'rgba(16, 185, 129, 0.18)', description: 'Highlight superposed triangle DEF.', justification: 'Common Notion 4', dependsOnNodeId: 'CN.4' },
+    { id: 'i4-s15', type: 'ASSERT_EQUAL', assertionKind: 'SEGMENT_LENGTH', left: ['A', 'B'], right: ['D', 'E'], description: 'Hypothesis: AB equals DE.' },
+    { id: 'i4-s16', type: 'ASSERT_EQUAL', assertionKind: 'SEGMENT_LENGTH', left: ['A', 'C'], right: ['D', 'F'], description: 'Hypothesis: AC equals DF.' },
+    { id: 'i4-s17', type: 'ASSERT_EQUAL', assertionKind: 'ANGLE', left: ['B', 'A', 'C'], right: ['E', 'D', 'F'], description: 'Hypothesis: contained angle BAC equals EDF.' },
+    { id: 'i4-s18', type: 'ASSERT_EQUAL', assertionKind: 'SEGMENT_LENGTH', left: ['B', 'C'], right: ['E', 'F'], description: 'By superposition (CN.4), base BC equals base EF.', justification: 'Common Notion 4', dependsOnNodeId: 'CN.4' },
+    { id: 'i4-s19', type: 'ASSERT_EQUAL', assertionKind: 'ANGLE', left: ['A', 'B', 'C'], right: ['D', 'E', 'F'], description: 'Remaining angle ABC equals DEF.' },
+    { id: 'i4-s20', type: 'ASSERT_EQUAL', assertionKind: 'ANGLE', left: ['A', 'C', 'B'], right: ['D', 'F', 'E'], description: 'Remaining angle ACB equals DFE.' },
+  ],
+});
+&nbsp;
+/**
+ * Euclid's *Elements*, Book I, Proposition 5 (Pons Asinorum):
+ * In isosceles triangles the angles at the base equal one another.
+ */
+export const PROP_I_5: ProofDefinition = Object.freeze&lt;ProofDefinition&gt;({
+  id: 'I.5',
+  title: 'Proposition I.5 — Isosceles Base Angles',
+  statement:
+    'In isosceles triangles the angles at the base equal one another, and, if the equal straight lines are produced further, then the angles under the base equal one another.',
+  category: 'proposition',
+  prerequisites: ['Def.20', 'Post.1', 'Post.2', 'Post.3', 'CN.3', 'I.3', 'I.4'],
+  steps: [
+    { id: 'i5-s1', type: 'DEFINE_POINT', pointId: 'A', label: 'A', coords: vec2(0, 2.5), draggable: true, description: 'Apex A of isosceles triangle ABC.' },
+    { id: 'i5-s2', type: 'DEFINE_POINT', pointId: 'B', label: 'B', coords: vec2(-1.5, 0), draggable: true, description: 'Left base vertex B.' },
+    { id: 'i5-s3', type: 'DEFINE_POINT', pointId: 'R', label: 'R', coords: vec2(1.5, 0), draggable: true, description: 'Direction point R from A for equal side AC.' },
+    { id: 'i5-s4', type: 'DRAW_SEGMENT', segmentId: 'AR', fromPointId: 'A', toPointId: 'R', dashed: true, description: 'Ray AR along which AC is laid off.' },
+    { id: 'i5-s5', type: 'DRAW_CIRCLE', circleId: 'cA', centerPointId: 'A', radiusPointId: 'B', description: 'Describe circle at A through B so AC = AB.', justification: 'Postulate 3', dependsOnNodeId: 'Post.3' },
+    { id: 'i5-s6', type: 'INTERSECT_LINE_CIRCLE', segmentId: 'AR', circleId: 'cA', pointId: 'C', label: 'C', pick: 'second', description: 'Cut off AC equal to AB along ray AR.', justification: 'Prop. I.3', dependsOnNodeId: 'I.3' },
+    { id: 'i5-s7', type: 'DRAW_SEGMENT', segmentId: 'AB', fromPointId: 'A', toPointId: 'B', description: 'Draw side AB.', justification: 'Postulate 1', dependsOnNodeId: 'Post.1' },
+    { id: 'i5-s8', type: 'DRAW_SEGMENT', segmentId: 'AC', fromPointId: 'A', toPointId: 'C', description: 'Draw equal side AC.', justification: 'Postulate 1', dependsOnNodeId: 'Post.1' },
+    { id: 'i5-s9', type: 'DRAW_SEGMENT', segmentId: 'BC', fromPointId: 'B', toPointId: 'C', description: 'Draw base BC.' },
+    { id: 'i5-s10', type: 'DRAW_CIRCLE', circleId: 'cB', centerPointId: 'B', radiusPointId: 'A', description: 'Describe circle at B with radius BA to produce AB.', justification: 'Postulate 3', dependsOnNodeId: 'Post.3' },
+    { id: 'i5-s11', type: 'INTERSECT_LINE_CIRCLE', segmentId: 'AB', circleId: 'cB', pointId: 'F', label: 'F', pick: 'second', description: 'Produce AB beyond B to F so BF = AB.', justification: 'Postulate 2', dependsOnNodeId: 'Post.2' },
+    { id: 'i5-s12', type: 'DRAW_CIRCLE', circleId: 'cC', centerPointId: 'C', radiusPointId: 'A', description: 'Describe circle at C with radius CA to produce AC.', justification: 'Postulate 3', dependsOnNodeId: 'Post.3' },
+    { id: 'i5-s13', type: 'INTERSECT_LINE_CIRCLE', segmentId: 'AC', circleId: 'cC', pointId: 'G', label: 'G', pick: 'second', description: 'Produce AC beyond C to G so CG = AC = BF.', justification: 'Postulate 2', dependsOnNodeId: 'Post.2' },
+    { id: 'i5-s14', type: 'DRAW_SEGMENT', segmentId: 'BF', fromPointId: 'B', toPointId: 'F', dashed: true, description: 'Extension BF.' },
+    { id: 'i5-s15', type: 'DRAW_SEGMENT', segmentId: 'CG', fromPointId: 'C', toPointId: 'G', dashed: true, description: 'Extension CG.' },
+    { id: 'i5-s16', type: 'DRAW_SEGMENT', segmentId: 'FC', fromPointId: 'F', toPointId: 'C', dashed: true, description: 'Join FC.' },
+    { id: 'i5-s17', type: 'DRAW_SEGMENT', segmentId: 'BG', fromPointId: 'B', toPointId: 'G', dashed: true, description: 'Join BG.' },
+    { id: 'i5-s18', type: 'HIGHLIGHT_POLYGON', polygonId: 'triABC', vertexPointIds: ['A', 'B', 'C'], description: 'Highlight isosceles triangle ABC.', justification: 'Definition 20', dependsOnNodeId: 'Def.20' },
+    { id: 'i5-s19', type: 'ASSERT_EQUAL', assertionKind: 'SEGMENT_LENGTH', left: ['A', 'F'], right: ['A', 'G'], description: 'Since AB = AC and BF = CG, AF equals AG.' },
+    { id: 'i5-s20', type: 'ASSERT_EQUAL', assertionKind: 'SEGMENT_LENGTH', left: ['F', 'C'], right: ['B', 'G'], description: 'By Prop. I.4 on triangles AFC and AGB, FC equals BG.', justification: 'Prop. I.4', dependsOnNodeId: 'I.4' },
+    { id: 'i5-s21', type: 'ASSERT_EQUAL', assertionKind: 'ANGLE', left: ['C', 'B', 'F'], right: ['B', 'C', 'G'], description: 'Angles under the base CBF and BCG are equal (Prop. I.4 on BFC and CGB).', justification: 'Prop. I.4', dependsOnNodeId: 'I.4' },
+    { id: 'i5-s22', type: 'ASSERT_EQUAL', assertionKind: 'ANGLE', left: ['A', 'B', 'C'], right: ['A', 'C', 'B'], description: 'Subtracting equal parts (CN.3) yields equal base angles ABC = ACB.', justification: 'Common Notion 3', dependsOnNodeId: 'CN.3' },
+  ],
+});
+&nbsp;
+/**
+ * Euclid's *Elements*, Book I, Proposition 6:
+ * Converse of I.5 — equal base angles imply an isosceles triangle.
+ */
+export const PROP_I_6: ProofDefinition = Object.freeze&lt;ProofDefinition&gt;({
+  id: 'I.6',
+  title: 'Proposition I.6 — Converse of Isosceles Base Angles',
+  statement:
+    'If in a triangle two angles equal one another, then the sides opposite the equal angles also equal one another.',
+  category: 'proposition',
+  prerequisites: ['Def.20', 'Post.1', 'CN.5', 'I.3', 'I.4'],
+  steps: [
+    { id: 'i6-s1', type: 'DEFINE_POINT', pointId: 'A', label: 'A', coords: vec2(0, 3), description: 'Apex A of triangle ABC.' },
+    { id: 'i6-s2', type: 'DEFINE_POINT', pointId: 'B', label: 'B', coords: vec2(-2, 0), description: 'Left base vertex B.' },
+    { id: 'i6-s3', type: 'DEFINE_POINT', pointId: 'C', label: 'C', coords: vec2(2, 0), description: 'Right base vertex C.' },
+    { id: 'i6-s4', type: 'DEFINE_POINT', pointId: 'D', label: 'D', coords: vec2(-1, 1.5), description: 'Hypothetical cut-off point D on AB for reductio illustration.' },
+    { id: 'i6-s5', type: 'DRAW_SEGMENT', segmentId: 'AB', fromPointId: 'A', toPointId: 'B', description: 'Draw side AB.', justification: 'Postulate 1', dependsOnNodeId: 'Post.1' },
+    { id: 'i6-s6', type: 'DRAW_SEGMENT', segmentId: 'BC', fromPointId: 'B', toPointId: 'C', description: 'Draw base BC.' },
+    { id: 'i6-s7', type: 'DRAW_SEGMENT', segmentId: 'CA', fromPointId: 'C', toPointId: 'A', description: 'Draw side CA.' },
+    { id: 'i6-s8', type: 'DRAW_SEGMENT', segmentId: 'DC', fromPointId: 'D', toPointId: 'C', dashed: true, description: 'Join DC: if AB &gt; AC and DB = AC (I.3), then △DBC ≅ △ACB (I.4), contradicting CN.5.', justification: 'CN.5 &amp; I.4', dependsOnNodeId: 'CN.5' },
+    { id: 'i6-s9', type: 'HIGHLIGHT_POLYGON', polygonId: 'triABC', vertexPointIds: ['A', 'B', 'C'], description: 'Highlight triangle ABC.' },
+    { id: 'i6-s10', type: 'ASSERT_EQUAL', assertionKind: 'ANGLE', left: ['A', 'B', 'C'], right: ['A', 'C', 'B'], description: 'Hypothesis: base angle ABC equals ACB.' },
+    { id: 'i6-s11', type: 'ASSERT_EQUAL', assertionKind: 'SEGMENT_LENGTH', left: ['A', 'B'], right: ['A', 'C'], description: 'Conclusion: side AB equals side AC.' },
+  ],
+});
+&nbsp;
+/**
+ * Euclid's *Elements*, Book I, Proposition 7:
+ * Uniqueness of two segments constructed from the endpoints on the same side.
+ */
+export const PROP_I_7: ProofDefinition = Object.freeze&lt;ProofDefinition&gt;({
+  id: 'I.7',
+  title: 'Proposition I.7 — Uniqueness on the Same Side',
+  statement:
+    'Given two straight lines constructed from the ends of a straight line and meeting in a point, there cannot be constructed from the ends of the same straight line, and on the same side of it, two other straight lines meeting in another point and equal to the former two respectively.',
+  category: 'proposition',
+  prerequisites: ['Post.1', 'Post.3', 'CN.5', 'I.5'],
+  steps: [
+    { id: 'i7-s1', type: 'DEFINE_POINT', pointId: 'A', label: 'A', coords: vec2(-2, 0), draggable: true, description: 'Left base endpoint A.' },
+    { id: 'i7-s2', type: 'DEFINE_POINT', pointId: 'B', label: 'B', coords: vec2(2, 0), draggable: true, description: 'Right base endpoint B.' },
+    { id: 'i7-s3', type: 'DEFINE_POINT', pointId: 'R', label: 'R', coords: vec2(0.5, 2.2), draggable: true, description: 'Witness apex R fixing radii |AR| and |BR|.' },
+    { id: 'i7-s4', type: 'DRAW_SEGMENT', segmentId: 'AB', fromPointId: 'A', toPointId: 'B', description: 'Draw base straight line AB.', justification: 'Postulate 1', dependsOnNodeId: 'Post.1' },
+    { id: 'i7-s5', type: 'DRAW_CIRCLE', circleId: 'cA', centerPointId: 'A', radiusPointId: 'R', description: 'Circle at A with radius AR.', justification: 'Postulate 3', dependsOnNodeId: 'Post.3' },
+    { id: 'i7-s6', type: 'DRAW_CIRCLE', circleId: 'cB', centerPointId: 'B', radiusPointId: 'R', description: 'Circle at B with radius BR.', justification: 'Postulate 3', dependsOnNodeId: 'Post.3' },
+    { id: 'i7-s7', type: 'INTERSECT_CIRCLES', circle1Id: 'cA', circle2Id: 'cB', pointId: 'C', label: 'C', pick: 'first', description: 'Unique intersection C on the positive half-plane of AB.' },
+    { id: 'i7-s8', type: 'INTERSECT_CIRCLES', circle1Id: 'cA', circle2Id: 'cB', pointId: 'C2', label: 'C2', pick: 'second', description: 'Second intersection C2 necessarily lies on the opposite side of AB.' },
+    { id: 'i7-s9', type: 'DRAW_SEGMENT', segmentId: 'AC', fromPointId: 'A', toPointId: 'C', description: 'Join AC.' },
+    { id: 'i7-s10', type: 'DRAW_SEGMENT', segmentId: 'BC', fromPointId: 'B', toPointId: 'C', description: 'Join BC.' },
+    { id: 'i7-s11', type: 'DRAW_SEGMENT', segmentId: 'AC2', fromPointId: 'A', toPointId: 'C2', dashed: true, description: 'Opposite-side mirror AC2.' },
+    { id: 'i7-s12', type: 'DRAW_SEGMENT', segmentId: 'BC2', fromPointId: 'B', toPointId: 'C2', dashed: true, description: 'Opposite-side mirror BC2.' },
+    { id: 'i7-s13', type: 'HIGHLIGHT_POLYGON', polygonId: 'triABC', vertexPointIds: ['A', 'B', 'C'], description: 'Highlight unique upper triangle ABC.' },
+    { id: 'i7-s14', type: 'ASSERT_EQUAL', assertionKind: 'SEGMENT_LENGTH', left: ['A', 'C'], right: ['A', 'C2'], description: 'Equal distance from A occurs only once per side of AB.' },
+    { id: 'i7-s15', type: 'ASSERT_EQUAL', assertionKind: 'SEGMENT_LENGTH', left: ['B', 'C'], right: ['B', 'C2'], description: 'Equal distance from B occurs only once per side of AB.' },
+  ],
+});
+&nbsp;
+/**
+ * Euclid's *Elements*, Book I, Proposition 8:
+ * Side-Side-Side (SSS) triangle congruence.
+ */
+export const PROP_I_8: ProofDefinition = Object.freeze&lt;ProofDefinition&gt;({
+  id: 'I.8',
+  title: 'Proposition I.8 — SSS Triangle Congruence',
+  statement:
+    'If two triangles have the two sides equal to two sides respectively, and also have the base equal to the base, then they also have the angles equal which are contained by the equal straight lines.',
+  category: 'proposition',
+  prerequisites: ['Post.1', 'CN.4', 'I.7'],
+  steps: [
+    { id: 'i8-s1', type: 'DEFINE_POINT', pointId: 'A', label: 'A', coords: vec2(-4, -1), description: 'Vertex A of first triangle ABC.' },
+    { id: 'i8-s2', type: 'DEFINE_POINT', pointId: 'B', label: 'B', coords: vec2(-1, -1), description: 'Vertex B of first triangle ABC.' },
+    { id: 'i8-s3', type: 'DEFINE_POINT', pointId: 'C', label: 'C', coords: vec2(-3, 1), description: 'Vertex C of first triangle ABC.' },
+    { id: 'i8-s4', type: 'DEFINE_POINT', pointId: 'D', label: 'D', coords: vec2(3, -1), description: 'Vertex D of second triangle DEF.' },
+    { id: 'i8-s5', type: 'DEFINE_POINT', pointId: 'E', label: 'E', coords: vec2(3, 2), description: 'Vertex E of second triangle DEF.' },
+    { id: 'i8-s6', type: 'DEFINE_POINT', pointId: 'F', label: 'F', coords: vec2(1, 0), description: 'Vertex F of second triangle DEF.' },
+    { id: 'i8-s7', type: 'DRAW_SEGMENT', segmentId: 'AB', fromPointId: 'A', toPointId: 'B', description: 'Draw base AB.', justification: 'Postulate 1', dependsOnNodeId: 'Post.1' },
+    { id: 'i8-s8', type: 'DRAW_SEGMENT', segmentId: 'AC', fromPointId: 'A', toPointId: 'C', description: 'Draw side AC.' },
+    { id: 'i8-s9', type: 'DRAW_SEGMENT', segmentId: 'BC', fromPointId: 'B', toPointId: 'C', description: 'Draw side BC.' },
+    { id: 'i8-s10', type: 'DRAW_SEGMENT', segmentId: 'DE', fromPointId: 'D', toPointId: 'E', description: 'Draw base DE.' },
+    { id: 'i8-s11', type: 'DRAW_SEGMENT', segmentId: 'DF', fromPointId: 'D', toPointId: 'F', description: 'Draw side DF.' },
+    { id: 'i8-s12', type: 'DRAW_SEGMENT', segmentId: 'EF', fromPointId: 'E', toPointId: 'F', description: 'Draw side EF.' },
+    { id: 'i8-s13', type: 'HIGHLIGHT_POLYGON', polygonId: 'triABC', vertexPointIds: ['A', 'B', 'C'], description: 'Highlight triangle ABC.' },
+    { id: 'i8-s14', type: 'HIGHLIGHT_POLYGON', polygonId: 'triDEF', vertexPointIds: ['D', 'E', 'F'], fillColor: 'rgba(16, 185, 129, 0.18)', description: 'Highlight congruent triangle DEF.', justification: 'Prop. I.7 &amp; CN.4', dependsOnNodeId: 'I.7' },
+    { id: 'i8-s15', type: 'ASSERT_EQUAL', assertionKind: 'SEGMENT_LENGTH', left: ['A', 'B'], right: ['D', 'E'], description: 'Hypothesis: AB equals DE.' },
+    { id: 'i8-s16', type: 'ASSERT_EQUAL', assertionKind: 'SEGMENT_LENGTH', left: ['A', 'C'], right: ['D', 'F'], description: 'Hypothesis: AC equals DF.' },
+    { id: 'i8-s17', type: 'ASSERT_EQUAL', assertionKind: 'SEGMENT_LENGTH', left: ['B', 'C'], right: ['E', 'F'], description: 'Hypothesis: BC equals EF.' },
+    { id: 'i8-s18', type: 'ASSERT_EQUAL', assertionKind: 'ANGLE', left: ['B', 'A', 'C'], right: ['E', 'D', 'F'], description: 'Conclusion: angle BAC equals EDF.' },
+    { id: 'i8-s19', type: 'ASSERT_EQUAL', assertionKind: 'ANGLE', left: ['A', 'B', 'C'], right: ['D', 'E', 'F'], description: 'Conclusion: angle ABC equals DEF.' },
+    { id: 'i8-s20', type: 'ASSERT_EQUAL', assertionKind: 'ANGLE', left: ['A', 'C', 'B'], right: ['D', 'F', 'E'], description: 'Conclusion: angle ACB equals DFE.' },
+  ],
+});
+&nbsp;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
+                at 2026-12-19T16:00:38.229Z
+            </div>
+        <script src="../../prettify.js"></script>
+        <script>
+            window.onload = function () {
+                prettyPrint();
+            };
+        </script>
+        <script src="../../sorter.js"></script>
+        <script src="../../block-navigation.js"></script>
+    </body>
+</html>
+    

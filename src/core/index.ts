@@ -86,3 +86,14 @@ export {
   getDescendants,
   getNodeDepths,
 } from './dag/dagQueries.ts';
+export {
+  DEFAULT_DAG_HORIZONTAL_SPACING,
+  DEFAULT_DAG_VERTICAL_SPACING,
+  DEFAULT_DAG_PADDING_X,
+  DEFAULT_DAG_PADDING_Y,
+  type DagLayoutOptions,
+  type DagNodeLayout,
+  type DagEdgeLayout,
+  type DagLayoutResult,
+  computeDagLayout,
+} from './dag/dagLayout.ts';

@@ -1,0 +1,697 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for services/book1/parallelProps.ts</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../prettify.css" />
+    <link rel="stylesheet" href="../../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../../favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../../sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+    
+<body>
+<div class='wrapper'>
+    <div class='pad1'>
+        <h1><a href="../../index.html">All files</a> / <a href="index.html">services/book1</a> parallelProps.ts</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>172/172</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>0/0</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>0/0</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>172/172</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line high'></div>
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a>
+<a name='L3'></a><a href='#L3'>3</a>
+<a name='L4'></a><a href='#L4'>4</a>
+<a name='L5'></a><a href='#L5'>5</a>
+<a name='L6'></a><a href='#L6'>6</a>
+<a name='L7'></a><a href='#L7'>7</a>
+<a name='L8'></a><a href='#L8'>8</a>
+<a name='L9'></a><a href='#L9'>9</a>
+<a name='L10'></a><a href='#L10'>10</a>
+<a name='L11'></a><a href='#L11'>11</a>
+<a name='L12'></a><a href='#L12'>12</a>
+<a name='L13'></a><a href='#L13'>13</a>
+<a name='L14'></a><a href='#L14'>14</a>
+<a name='L15'></a><a href='#L15'>15</a>
+<a name='L16'></a><a href='#L16'>16</a>
+<a name='L17'></a><a href='#L17'>17</a>
+<a name='L18'></a><a href='#L18'>18</a>
+<a name='L19'></a><a href='#L19'>19</a>
+<a name='L20'></a><a href='#L20'>20</a>
+<a name='L21'></a><a href='#L21'>21</a>
+<a name='L22'></a><a href='#L22'>22</a>
+<a name='L23'></a><a href='#L23'>23</a>
+<a name='L24'></a><a href='#L24'>24</a>
+<a name='L25'></a><a href='#L25'>25</a>
+<a name='L26'></a><a href='#L26'>26</a>
+<a name='L27'></a><a href='#L27'>27</a>
+<a name='L28'></a><a href='#L28'>28</a>
+<a name='L29'></a><a href='#L29'>29</a>
+<a name='L30'></a><a href='#L30'>30</a>
+<a name='L31'></a><a href='#L31'>31</a>
+<a name='L32'></a><a href='#L32'>32</a>
+<a name='L33'></a><a href='#L33'>33</a>
+<a name='L34'></a><a href='#L34'>34</a>
+<a name='L35'></a><a href='#L35'>35</a>
+<a name='L36'></a><a href='#L36'>36</a>
+<a name='L37'></a><a href='#L37'>37</a>
+<a name='L38'></a><a href='#L38'>38</a>
+<a name='L39'></a><a href='#L39'>39</a>
+<a name='L40'></a><a href='#L40'>40</a>
+<a name='L41'></a><a href='#L41'>41</a>
+<a name='L42'></a><a href='#L42'>42</a>
+<a name='L43'></a><a href='#L43'>43</a>
+<a name='L44'></a><a href='#L44'>44</a>
+<a name='L45'></a><a href='#L45'>45</a>
+<a name='L46'></a><a href='#L46'>46</a>
+<a name='L47'></a><a href='#L47'>47</a>
+<a name='L48'></a><a href='#L48'>48</a>
+<a name='L49'></a><a href='#L49'>49</a>
+<a name='L50'></a><a href='#L50'>50</a>
+<a name='L51'></a><a href='#L51'>51</a>
+<a name='L52'></a><a href='#L52'>52</a>
+<a name='L53'></a><a href='#L53'>53</a>
+<a name='L54'></a><a href='#L54'>54</a>
+<a name='L55'></a><a href='#L55'>55</a>
+<a name='L56'></a><a href='#L56'>56</a>
+<a name='L57'></a><a href='#L57'>57</a>
+<a name='L58'></a><a href='#L58'>58</a>
+<a name='L59'></a><a href='#L59'>59</a>
+<a name='L60'></a><a href='#L60'>60</a>
+<a name='L61'></a><a href='#L61'>61</a>
+<a name='L62'></a><a href='#L62'>62</a>
+<a name='L63'></a><a href='#L63'>63</a>
+<a name='L64'></a><a href='#L64'>64</a>
+<a name='L65'></a><a href='#L65'>65</a>
+<a name='L66'></a><a href='#L66'>66</a>
+<a name='L67'></a><a href='#L67'>67</a>
+<a name='L68'></a><a href='#L68'>68</a>
+<a name='L69'></a><a href='#L69'>69</a>
+<a name='L70'></a><a href='#L70'>70</a>
+<a name='L71'></a><a href='#L71'>71</a>
+<a name='L72'></a><a href='#L72'>72</a>
+<a name='L73'></a><a href='#L73'>73</a>
+<a name='L74'></a><a href='#L74'>74</a>
+<a name='L75'></a><a href='#L75'>75</a>
+<a name='L76'></a><a href='#L76'>76</a>
+<a name='L77'></a><a href='#L77'>77</a>
+<a name='L78'></a><a href='#L78'>78</a>
+<a name='L79'></a><a href='#L79'>79</a>
+<a name='L80'></a><a href='#L80'>80</a>
+<a name='L81'></a><a href='#L81'>81</a>
+<a name='L82'></a><a href='#L82'>82</a>
+<a name='L83'></a><a href='#L83'>83</a>
+<a name='L84'></a><a href='#L84'>84</a>
+<a name='L85'></a><a href='#L85'>85</a>
+<a name='L86'></a><a href='#L86'>86</a>
+<a name='L87'></a><a href='#L87'>87</a>
+<a name='L88'></a><a href='#L88'>88</a>
+<a name='L89'></a><a href='#L89'>89</a>
+<a name='L90'></a><a href='#L90'>90</a>
+<a name='L91'></a><a href='#L91'>91</a>
+<a name='L92'></a><a href='#L92'>92</a>
+<a name='L93'></a><a href='#L93'>93</a>
+<a name='L94'></a><a href='#L94'>94</a>
+<a name='L95'></a><a href='#L95'>95</a>
+<a name='L96'></a><a href='#L96'>96</a>
+<a name='L97'></a><a href='#L97'>97</a>
+<a name='L98'></a><a href='#L98'>98</a>
+<a name='L99'></a><a href='#L99'>99</a>
+<a name='L100'></a><a href='#L100'>100</a>
+<a name='L101'></a><a href='#L101'>101</a>
+<a name='L102'></a><a href='#L102'>102</a>
+<a name='L103'></a><a href='#L103'>103</a>
+<a name='L104'></a><a href='#L104'>104</a>
+<a name='L105'></a><a href='#L105'>105</a>
+<a name='L106'></a><a href='#L106'>106</a>
+<a name='L107'></a><a href='#L107'>107</a>
+<a name='L108'></a><a href='#L108'>108</a>
+<a name='L109'></a><a href='#L109'>109</a>
+<a name='L110'></a><a href='#L110'>110</a>
+<a name='L111'></a><a href='#L111'>111</a>
+<a name='L112'></a><a href='#L112'>112</a>
+<a name='L113'></a><a href='#L113'>113</a>
+<a name='L114'></a><a href='#L114'>114</a>
+<a name='L115'></a><a href='#L115'>115</a>
+<a name='L116'></a><a href='#L116'>116</a>
+<a name='L117'></a><a href='#L117'>117</a>
+<a name='L118'></a><a href='#L118'>118</a>
+<a name='L119'></a><a href='#L119'>119</a>
+<a name='L120'></a><a href='#L120'>120</a>
+<a name='L121'></a><a href='#L121'>121</a>
+<a name='L122'></a><a href='#L122'>122</a>
+<a name='L123'></a><a href='#L123'>123</a>
+<a name='L124'></a><a href='#L124'>124</a>
+<a name='L125'></a><a href='#L125'>125</a>
+<a name='L126'></a><a href='#L126'>126</a>
+<a name='L127'></a><a href='#L127'>127</a>
+<a name='L128'></a><a href='#L128'>128</a>
+<a name='L129'></a><a href='#L129'>129</a>
+<a name='L130'></a><a href='#L130'>130</a>
+<a name='L131'></a><a href='#L131'>131</a>
+<a name='L132'></a><a href='#L132'>132</a>
+<a name='L133'></a><a href='#L133'>133</a>
+<a name='L134'></a><a href='#L134'>134</a>
+<a name='L135'></a><a href='#L135'>135</a>
+<a name='L136'></a><a href='#L136'>136</a>
+<a name='L137'></a><a href='#L137'>137</a>
+<a name='L138'></a><a href='#L138'>138</a>
+<a name='L139'></a><a href='#L139'>139</a>
+<a name='L140'></a><a href='#L140'>140</a>
+<a name='L141'></a><a href='#L141'>141</a>
+<a name='L142'></a><a href='#L142'>142</a>
+<a name='L143'></a><a href='#L143'>143</a>
+<a name='L144'></a><a href='#L144'>144</a>
+<a name='L145'></a><a href='#L145'>145</a>
+<a name='L146'></a><a href='#L146'>146</a>
+<a name='L147'></a><a href='#L147'>147</a>
+<a name='L148'></a><a href='#L148'>148</a>
+<a name='L149'></a><a href='#L149'>149</a>
+<a name='L150'></a><a href='#L150'>150</a>
+<a name='L151'></a><a href='#L151'>151</a>
+<a name='L152'></a><a href='#L152'>152</a>
+<a name='L153'></a><a href='#L153'>153</a>
+<a name='L154'></a><a href='#L154'>154</a>
+<a name='L155'></a><a href='#L155'>155</a>
+<a name='L156'></a><a href='#L156'>156</a>
+<a name='L157'></a><a href='#L157'>157</a>
+<a name='L158'></a><a href='#L158'>158</a>
+<a name='L159'></a><a href='#L159'>159</a>
+<a name='L160'></a><a href='#L160'>160</a>
+<a name='L161'></a><a href='#L161'>161</a>
+<a name='L162'></a><a href='#L162'>162</a>
+<a name='L163'></a><a href='#L163'>163</a>
+<a name='L164'></a><a href='#L164'>164</a>
+<a name='L165'></a><a href='#L165'>165</a>
+<a name='L166'></a><a href='#L166'>166</a>
+<a name='L167'></a><a href='#L167'>167</a>
+<a name='L168'></a><a href='#L168'>168</a>
+<a name='L169'></a><a href='#L169'>169</a>
+<a name='L170'></a><a href='#L170'>170</a>
+<a name='L171'></a><a href='#L171'>171</a>
+<a name='L172'></a><a href='#L172'>172</a>
+<a name='L173'></a><a href='#L173'>173</a>
+<a name='L174'></a><a href='#L174'>174</a>
+<a name='L175'></a><a href='#L175'>175</a>
+<a name='L176'></a><a href='#L176'>176</a>
+<a name='L177'></a><a href='#L177'>177</a>
+<a name='L178'></a><a href='#L178'>178</a>
+<a name='L179'></a><a href='#L179'>179</a>
+<a name='L180'></a><a href='#L180'>180</a>
+<a name='L181'></a><a href='#L181'>181</a>
+<a name='L182'></a><a href='#L182'>182</a>
+<a name='L183'></a><a href='#L183'>183</a>
+<a name='L184'></a><a href='#L184'>184</a>
+<a name='L185'></a><a href='#L185'>185</a>
+<a name='L186'></a><a href='#L186'>186</a>
+<a name='L187'></a><a href='#L187'>187</a>
+<a name='L188'></a><a href='#L188'>188</a>
+<a name='L189'></a><a href='#L189'>189</a>
+<a name='L190'></a><a href='#L190'>190</a>
+<a name='L191'></a><a href='#L191'>191</a>
+<a name='L192'></a><a href='#L192'>192</a>
+<a name='L193'></a><a href='#L193'>193</a>
+<a name='L194'></a><a href='#L194'>194</a>
+<a name='L195'></a><a href='#L195'>195</a>
+<a name='L196'></a><a href='#L196'>196</a>
+<a name='L197'></a><a href='#L197'>197</a>
+<a name='L198'></a><a href='#L198'>198</a>
+<a name='L199'></a><a href='#L199'>199</a>
+<a name='L200'></a><a href='#L200'>200</a>
+<a name='L201'></a><a href='#L201'>201</a>
+<a name='L202'></a><a href='#L202'>202</a>
+<a name='L203'></a><a href='#L203'>203</a>
+<a name='L204'></a><a href='#L204'>204</a>
+<a name='L205'></a><a href='#L205'>205</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { vec2 } from '../../core/index.ts';
+import { type ProofDefinition } from '../proofTypes.ts';
+&nbsp;
+/**
+ * Euclid's *Elements*, Book I, Proposition 27:
+ * Equal alternate interior angles formed by a transversal imply parallel lines.
+ */
+export const PROP_I_27: ProofDefinition = Object.freeze&lt;ProofDefinition&gt;({
+  id: 'I.27',
+  title: 'Proposition I.27 — Parallelism from Alternate Angles',
+  statement:
+    'If a straight line falling on two straight lines make the alternate angles equal to one another, the straight lines will be parallel to one another.',
+  category: 'proposition',
+  prerequisites: ['Def.23', 'Post.1', 'I.16'],
+  steps: [
+    { id: 'i27-s1', type: 'DEFINE_POINT', pointId: 'A', label: 'A', coords: vec2(-3, 1.5), description: 'Left point A on upper line.' },
+    { id: 'i27-s2', type: 'DEFINE_POINT', pointId: 'B', label: 'B', coords: vec2(3, 1.5), description: 'Right point B on upper line.' },
+    { id: 'i27-s3', type: 'DEFINE_POINT', pointId: 'C', label: 'C', coords: vec2(-3, -1.5), description: 'Left point C on lower line.' },
+    { id: 'i27-s4', type: 'DEFINE_POINT', pointId: 'D', label: 'D', coords: vec2(3, -1.5), description: 'Right point D on lower line.' },
+    { id: 'i27-s5', type: 'DEFINE_POINT', pointId: 'G', label: 'G', coords: vec2(-1, 3), description: 'Upper transversal point G.' },
+    { id: 'i27-s6', type: 'DEFINE_POINT', pointId: 'H', label: 'H', coords: vec2(1, -3), description: 'Lower transversal point H.' },
+    { id: 'i27-s7', type: 'DRAW_SEGMENT', segmentId: 'AB', fromPointId: 'A', toPointId: 'B', description: 'Draw straight line AB.', justification: 'Postulate 1', dependsOnNodeId: 'Post.1' },
+    { id: 'i27-s8', type: 'DRAW_SEGMENT', segmentId: 'CD', fromPointId: 'C', toPointId: 'D', description: 'Draw straight line CD.', justification: 'Postulate 1', dependsOnNodeId: 'Post.1' },
+    { id: 'i27-s9', type: 'DRAW_SEGMENT', segmentId: 'GH', fromPointId: 'G', toPointId: 'H', description: 'Draw transversal GH.' },
+    { id: 'i27-s10', type: 'INTERSECT_LINES', segment1Id: 'AB', segment2Id: 'GH', pointId: 'E', label: 'E', description: 'Intersection E on AB.' },
+    { id: 'i27-s11', type: 'INTERSECT_LINES', segment1Id: 'CD', segment2Id: 'GH', pointId: 'F', label: 'F', description: 'Intersection F on CD.' },
+    { id: 'i27-s12', type: 'ASSERT_EQUAL', assertionKind: 'ANGLE', left: ['A', 'E', 'F'], right: ['E', 'F', 'D'], description: 'Alternate interior angles AEF and EFD are equal; if AB met CD, Prop. I.16 would be violated.', justification: 'Prop. I.16 &amp; Def. 23', dependsOnNodeId: 'I.16' },
+    { id: 'i27-s13', type: 'ASSERT_EQUAL', assertionKind: 'ANGLE', left: ['B', 'E', 'F'], right: ['E', 'F', 'C'], description: 'Opposite alternate interior angles BEF and EFC are equal.', justification: 'Def. 23', dependsOnNodeId: 'Def.23' },
+  ],
+});
+&nbsp;
+/**
+ * Euclid's *Elements*, Book I, Proposition 28:
+ * Equal corresponding angles or supplementary co-interior angles imply parallel lines.
+ */
+export const PROP_I_28: ProofDefinition = Object.freeze&lt;ProofDefinition&gt;({
+  id: 'I.28',
+  title: 'Proposition I.28 — Parallelism from Corresponding / Co-Interior Angles',
+  statement:
+    'If a straight line falling on two straight lines make the exterior angle equal to the interior and opposite angle on the same side, or the interior angles on the same side equal to two right angles, the straight lines will be parallel to one another.',
+  category: 'proposition',
+  prerequisites: ['Def.23', 'Post.1', 'I.13', 'I.15', 'I.27'],
+  steps: [
+    { id: 'i28-s1', type: 'DEFINE_POINT', pointId: 'A', label: 'A', coords: vec2(-3, 1.5), description: 'Left point A on upper line.' },
+    { id: 'i28-s2', type: 'DEFINE_POINT', pointId: 'B', label: 'B', coords: vec2(3, 1.5), description: 'Right point B on upper line.' },
+    { id: 'i28-s3', type: 'DEFINE_POINT', pointId: 'C', label: 'C', coords: vec2(-3, -1.5), description: 'Left point C on lower line.' },
+    { id: 'i28-s4', type: 'DEFINE_POINT', pointId: 'D', label: 'D', coords: vec2(3, -1.5), description: 'Right point D on lower line.' },
+    { id: 'i28-s5', type: 'DEFINE_POINT', pointId: 'G', label: 'G', coords: vec2(1.2, 3), description: 'Upper transversal point G.' },
+    { id: 'i28-s6', type: 'DEFINE_POINT', pointId: 'H', label: 'H', coords: vec2(-1.2, -3), description: 'Lower transversal point H.' },
+    { id: 'i28-s7', type: 'DRAW_SEGMENT', segmentId: 'AB', fromPointId: 'A', toPointId: 'B', description: 'Draw straight line AB.', justification: 'Postulate 1', dependsOnNodeId: 'Post.1' },
+    { id: 'i28-s8', type: 'DRAW_SEGMENT', segmentId: 'CD', fromPointId: 'C', toPointId: 'D', description: 'Draw straight line CD.' },
+    { id: 'i28-s9', type: 'DRAW_SEGMENT', segmentId: 'GH', fromPointId: 'G', toPointId: 'H', description: 'Draw transversal GH.' },
+    { id: 'i28-s10', type: 'INTERSECT_LINES', segment1Id: 'AB', segment2Id: 'GH', pointId: 'E', label: 'E', description: 'Mark intersection E on AB.' },
+    { id: 'i28-s11', type: 'INTERSECT_LINES', segment1Id: 'CD', segment2Id: 'GH', pointId: 'F', label: 'F', description: 'Mark intersection F on CD.' },
+    { id: 'i28-s12', type: 'ASSERT_EQUAL', assertionKind: 'ANGLE', left: ['G', 'E', 'B'], right: ['A', 'E', 'F'], description: 'Vertical angles GEB and AEF are equal (Prop. I.15).', justification: 'Prop. I.15', dependsOnNodeId: 'I.15' },
+    { id: 'i28-s13', type: 'ASSERT_EQUAL', assertionKind: 'ANGLE', left: ['G', 'E', 'B'], right: ['E', 'F', 'D'], description: 'Corresponding angles GEB and EFD are equal, giving AEF = EFD and AB || CD (Prop. I.27).', justification: 'Prop. I.27 &amp; I.13', dependsOnNodeId: 'I.27' },
+  ],
+});
+&nbsp;
+/**
+ * Euclid's *Elements*, Book I, Proposition 29:
+ * A transversal cutting parallel lines makes alternate and corresponding angles equal.
+ */
+export const PROP_I_29: ProofDefinition = Object.freeze&lt;ProofDefinition&gt;({
+  id: 'I.29',
+  title: 'Proposition I.29 — Angles on Parallel Lines',
+  statement:
+    'A straight line falling on parallel straight lines makes the alternate angles equal to one another, the exterior angle equal to the interior and opposite angle, and the interior angles on the same side equal to two right angles.',
+  category: 'proposition',
+  prerequisites: ['Def.23', 'Post.1', 'Post.5', 'I.13', 'I.15'],
+  steps: [
+    { id: 'i29-s1', type: 'DEFINE_POINT', pointId: 'A', label: 'A', coords: vec2(-3.5, 1.5), description: 'Point A on parallel line AB.' },
+    { id: 'i29-s2', type: 'DEFINE_POINT', pointId: 'B', label: 'B', coords: vec2(3.5, 1.5), description: 'Point B on parallel line AB.' },
+    { id: 'i29-s3', type: 'DEFINE_POINT', pointId: 'C', label: 'C', coords: vec2(-3.5, -1.5), description: 'Point C on parallel line CD.' },
+    { id: 'i29-s4', type: 'DEFINE_POINT', pointId: 'D', label: 'D', coords: vec2(3.5, -1.5), description: 'Point D on parallel line CD.' },
+    { id: 'i29-s5', type: 'DEFINE_POINT', pointId: 'G', label: 'G', coords: vec2(-1, 3), description: 'Upper transversal point G.' },
+    { id: 'i29-s6', type: 'DEFINE_POINT', pointId: 'H', label: 'H', coords: vec2(2, -3), description: 'Lower transversal point H.' },
+    { id: 'i29-s7', type: 'DRAW_SEGMENT', segmentId: 'AB', fromPointId: 'A', toPointId: 'B', description: 'Draw parallel straight line AB.', justification: 'Def. 23', dependsOnNodeId: 'Def.23' },
+    { id: 'i29-s8', type: 'DRAW_SEGMENT', segmentId: 'CD', fromPointId: 'C', toPointId: 'D', description: 'Draw parallel straight line CD.', justification: 'Def. 23', dependsOnNodeId: 'Def.23' },
+    { id: 'i29-s9', type: 'DRAW_SEGMENT', segmentId: 'GH', fromPointId: 'G', toPointId: 'H', description: 'Draw transversal GH.' },
+    { id: 'i29-s10', type: 'INTERSECT_LINES', segment1Id: 'AB', segment2Id: 'GH', pointId: 'E', label: 'E', description: 'Intersection E on AB.' },
+    { id: 'i29-s11', type: 'INTERSECT_LINES', segment1Id: 'CD', segment2Id: 'GH', pointId: 'F', label: 'F', description: 'Intersection F on CD.' },
+    { id: 'i29-s12', type: 'ASSERT_EQUAL', assertionKind: 'ANGLE', left: ['A', 'E', 'F'], right: ['E', 'F', 'D'], description: 'By Postulate 5, if ∠AEF != ∠EFD then ∠BEF + ∠EFD != 2R and the lines would meet; hence ∠AEF = ∠EFD.', justification: 'Postulate 5 &amp; I.13', dependsOnNodeId: 'Post.5' },
+    { id: 'i29-s13', type: 'ASSERT_EQUAL', assertionKind: 'ANGLE', left: ['G', 'E', 'B'], right: ['E', 'F', 'D'], description: 'With vertical angles (I.15), corresponding angles GEB and EFD are equal.', justification: 'Prop. I.15', dependsOnNodeId: 'I.15' },
+  ],
+});
+&nbsp;
+/**
+ * Euclid's *Elements*, Book I, Proposition 30:
+ * Straight lines parallel to the same straight line are parallel to one another.
+ */
+export const PROP_I_30: ProofDefinition = Object.freeze&lt;ProofDefinition&gt;({
+  id: 'I.30',
+  title: 'Proposition I.30 — Transitivity of Parallelism',
+  statement:
+    'Straight lines parallel to the same straight line are also parallel to one another.',
+  category: 'proposition',
+  prerequisites: ['Def.23', 'Post.1', 'CN.1', 'I.27', 'I.29'],
+  steps: [
+    { id: 'i30-s1', type: 'DEFINE_POINT', pointId: 'A', label: 'A', coords: vec2(-3, 2), description: 'Left point of top line AB.' },
+    { id: 'i30-s2', type: 'DEFINE_POINT', pointId: 'B', label: 'B', coords: vec2(3, 2), description: 'Right point of top line AB.' },
+    { id: 'i30-s3', type: 'DEFINE_POINT', pointId: 'C', label: 'C', coords: vec2(-3, -2), description: 'Left point of bottom line CD.' },
+    { id: 'i30-s4', type: 'DEFINE_POINT', pointId: 'D', label: 'D', coords: vec2(3, -2), description: 'Right point of bottom line CD.' },
+    { id: 'i30-s5', type: 'DEFINE_POINT', pointId: 'E', label: 'E', coords: vec2(-3, 0), description: 'Left point of reference line EF.' },
+    { id: 'i30-s6', type: 'DEFINE_POINT', pointId: 'F', label: 'F', coords: vec2(3, 0), description: 'Right point of reference line EF.' },
+    { id: 'i30-s7', type: 'DEFINE_POINT', pointId: 'G', label: 'G', coords: vec2(-1.5, 3), description: 'Top point of transversal GK.' },
+    { id: 'i30-s8', type: 'DEFINE_POINT', pointId: 'K', label: 'K', coords: vec2(1.5, -3), description: 'Bottom point of transversal GK.' },
+    { id: 'i30-s9', type: 'DRAW_SEGMENT', segmentId: 'AB', fromPointId: 'A', toPointId: 'B', description: 'Draw line AB || EF.', justification: 'Postulate 1', dependsOnNodeId: 'Post.1' },
+    { id: 'i30-s10', type: 'DRAW_SEGMENT', segmentId: 'EF', fromPointId: 'E', toPointId: 'F', description: 'Draw reference line EF.' },
+    { id: 'i30-s11', type: 'DRAW_SEGMENT', segmentId: 'CD', fromPointId: 'C', toPointId: 'D', description: 'Draw line CD || EF.' },
+    { id: 'i30-s12', type: 'DRAW_SEGMENT', segmentId: 'GK', fromPointId: 'G', toPointId: 'K', description: 'Draw transversal GK cutting all three lines.' },
+    { id: 'i30-s13', type: 'INTERSECT_LINES', segment1Id: 'AB', segment2Id: 'GK', pointId: 'H1', label: 'H1', description: 'Intersection H1 on AB.' },
+    { id: 'i30-s14', type: 'INTERSECT_LINES', segment1Id: 'EF', segment2Id: 'GK', pointId: 'H2', label: 'H2', description: 'Intersection H2 on EF.' },
+    { id: 'i30-s15', type: 'INTERSECT_LINES', segment1Id: 'CD', segment2Id: 'GK', pointId: 'H3', label: 'H3', description: 'Intersection H3 on CD.' },
+    { id: 'i30-s16', type: 'ASSERT_EQUAL', assertionKind: 'ANGLE', left: ['A', 'H1', 'H2'], right: ['H1', 'H2', 'F'], description: 'By Prop. I.29 (AB || EF), alternate angles AH1H2 and H1H2F are equal.', justification: 'Prop. I.29', dependsOnNodeId: 'I.29' },
+    { id: 'i30-s17', type: 'ASSERT_EQUAL', assertionKind: 'ANGLE', left: ['H1', 'H2', 'F'], right: ['H2', 'H3', 'D'], description: 'By Prop. I.29 (EF || CD), corresponding angles H1H2F and H2H3D are equal.', justification: 'Prop. I.29', dependsOnNodeId: 'I.29' },
+    { id: 'i30-s18', type: 'ASSERT_EQUAL', assertionKind: 'ANGLE', left: ['A', 'H1', 'H3'], right: ['H1', 'H3', 'D'], description: 'By Common Notion 1, AH1H3 = H1H3D, so AB || CD by Prop. I.27.', justification: 'CN.1 &amp; I.27', dependsOnNodeId: 'I.27' },
+  ],
+});
+&nbsp;
+/**
+ * Euclid's *Elements*, Book I, Proposition 31:
+ * Through a given point to draw a straight line parallel to a given straight line.
+ */
+export const PROP_I_31: ProofDefinition = Object.freeze&lt;ProofDefinition&gt;({
+  id: 'I.31',
+  title: 'Proposition I.31 — Construct Parallel Line',
+  statement:
+    'Through a given point to draw a straight line parallel to a given straight line.',
+  category: 'proposition',
+  prerequisites: ['Def.23', 'Post.1', 'Post.2', 'Post.3', 'I.23', 'I.27'],
+  steps: [
+    { id: 'i31-s1', type: 'DEFINE_POINT', pointId: 'B', label: 'B', coords: vec2(-3, -1), draggable: true, description: 'First point B on given straight line BC.' },
+    { id: 'i31-s2', type: 'DEFINE_POINT', pointId: 'C', label: 'C', coords: vec2(3, -1), draggable: true, description: 'Second point C on given straight line BC.' },
+    { id: 'i31-s3', type: 'DEFINE_POINT', pointId: 'A', label: 'A', coords: vec2(-0.5, 2), draggable: true, description: 'Given external point A.' },
+    { id: 'i31-s4', type: 'DRAW_SEGMENT', segmentId: 'BC', fromPointId: 'B', toPointId: 'C', description: 'Draw given straight line BC.', justification: 'Postulate 1', dependsOnNodeId: 'Post.1' },
+    { id: 'i31-s5', type: 'DRAW_SEGMENT', segmentId: 'AB', fromPointId: 'A', toPointId: 'B', description: 'Join transversal AB from A to B on BC.' },
+    { id: 'i31-s6', type: 'DRAW_SEGMENT', segmentId: 'AC', fromPointId: 'A', toPointId: 'C', dashed: true, description: 'Auxiliary segment AC completing triangle ABC.' },
+    { id: 'i31-s7', type: 'DRAW_CIRCLE', circleId: 'cA_AB', centerPointId: 'A', radiusPointId: 'B', description: 'Copy angle ABC to A (Prop. I.23): circle at A through B.', justification: 'Prop. I.23', dependsOnNodeId: 'I.23' },
+    { id: 'i31-s8', type: 'DRAW_CIRCLE', circleId: 'cB_BA', centerPointId: 'B', radiusPointId: 'A', description: 'Circle at B through A for equilateral apex K1.' },
+    { id: 'i31-s9', type: 'INTERSECT_CIRCLES', circle1Id: 'cA_AB', circle2Id: 'cB_BA', pointId: 'K', label: 'K', pick: 'first', description: 'Mark equilateral apex K on AB.' },
+    { id: 'i31-s10', type: 'DRAW_SEGMENT', segmentId: 'KA', fromPointId: 'K', toPointId: 'A', dashed: true, description: 'Join KA.' },
+    { id: 'i31-s11', type: 'DRAW_SEGMENT', segmentId: 'KB', fromPointId: 'K', toPointId: 'B', dashed: true, description: 'Join KB.' },
+    { id: 'i31-s12', type: 'DRAW_CIRCLE', circleId: 'cB_BC', centerPointId: 'B', radiusPointId: 'C', description: 'Copy |BC| to A: circle at B with radius BC.' },
+    { id: 'i31-s13', type: 'INTERSECT_LINE_CIRCLE', segmentId: 'KB', circleId: 'cB_BC', pointId: 'G1', label: 'G1', pick: 'second', description: 'Extend KB to circle cB_BC at G1.' },
+    { id: 'i31-s14', type: 'DRAW_CIRCLE', circleId: 'cK_G1', centerPointId: 'K', radiusPointId: 'G1', description: 'Circle at K through G1.' },
+    { id: 'i31-s15', type: 'INTERSECT_LINE_CIRCLE', segmentId: 'KA', circleId: 'cK_G1', pointId: 'V1', label: 'V1', pick: 'second', description: 'Transfer distance |BC| to AV1 along KA.' },
+    { id: 'i31-s16', type: 'DRAW_CIRCLE', circleId: 'cA_BC', centerPointId: 'A', radiusPointId: 'V1', description: 'Circle at A with radius |BC|.' },
+    { id: 'i31-s17', type: 'DRAW_CIRCLE', circleId: 'cA_AC', centerPointId: 'A', radiusPointId: 'C', description: 'Copy |AC| to B: circle at A with radius AC.' },
+    { id: 'i31-s18', type: 'INTERSECT_LINE_CIRCLE', segmentId: 'KA', circleId: 'cA_AC', pointId: 'G2', label: 'G2', pick: 'second', description: 'Extend KA to circle cA_AC at G2.' },
+    { id: 'i31-s19', type: 'DRAW_CIRCLE', circleId: 'cK_G2', centerPointId: 'K', radiusPointId: 'G2', description: 'Circle at K through G2.' },
+    { id: 'i31-s20', type: 'INTERSECT_LINE_CIRCLE', segmentId: 'KB', circleId: 'cK_G2', pointId: 'V2', label: 'V2', pick: 'second', description: 'Transfer distance |AC| to BV2 along KB.' },
+    { id: 'i31-s21', type: 'DRAW_CIRCLE', circleId: 'cB_AC', centerPointId: 'B', radiusPointId: 'V2', description: 'Circle at B with radius |AC|.' },
+    { id: 'i31-s22', type: 'INTERSECT_CIRCLES', circle1Id: 'cA_BC', circle2Id: 'cB_AC', pointId: 'E', label: 'E', pick: 'second', description: 'Mark point E on the opposite side of AB from C.' },
+    { id: 'i31-s23', type: 'DRAW_SEGMENT', segmentId: 'EA', fromPointId: 'E', toPointId: 'A', description: 'Draw EA making alternate angle EAB equal to ABC.', justification: 'Prop. I.23', dependsOnNodeId: 'I.23' },
+    { id: 'i31-s24', type: 'INTERSECT_LINE_CIRCLE', segmentId: 'EA', circleId: 'cA_BC', pointId: 'F', label: 'F', pick: 'second', description: 'Produce EA continuously past A to F (Post. 2).', justification: 'Postulate 2', dependsOnNodeId: 'Post.2' },
+    { id: 'i31-s25', type: 'DRAW_SEGMENT', segmentId: 'AF', fromPointId: 'A', toPointId: 'F', description: 'Complete parallel line EF through A.' },
+    { id: 'i31-s26', type: 'ASSERT_EQUAL', assertionKind: 'ANGLE', left: ['E', 'A', 'B'], right: ['A', 'B', 'C'], description: 'Alternate interior angles EAB and ABC are equal, so EF || BC (Prop. I.27).', justification: 'Prop. I.27', dependsOnNodeId: 'I.27' },
+  ],
+});
+&nbsp;
+/**
+ * Euclid's *Elements*, Book I, Proposition 32:
+ * Exterior angle equals sum of two remote interior angles, and triangle interior angles sum to 180 degrees.
+ */
+export const PROP_I_32: ProofDefinition = Object.freeze&lt;ProofDefinition&gt;({
+  id: 'I.32',
+  title: 'Proposition I.32 — Triangle Angle Sum = 180°',
+  statement:
+    'In any triangle, if one of the sides be produced, the exterior angle equals the two interior and opposite angles, and the three interior angles of the triangle equal two right angles.',
+  category: 'proposition',
+  prerequisites: ['Post.1', 'Post.2', 'CN.2', 'I.13', 'I.29', 'I.31'],
+  steps: [
+    { id: 'i32-s1', type: 'DEFINE_POINT', pointId: 'A', label: 'A', coords: vec2(0, 2.5), draggable: true, description: 'Apex A of triangle ABC.' },
+    { id: 'i32-s2', type: 'DEFINE_POINT', pointId: 'B', label: 'B', coords: vec2(-2.5, -1), draggable: true, description: 'Left base vertex B of triangle ABC.' },
+    { id: 'i32-s3', type: 'DEFINE_POINT', pointId: 'C', label: 'C', coords: vec2(2, -1), draggable: true, description: 'Right base vertex C of triangle ABC.' },
+    { id: 'i32-s4', type: 'DRAW_SEGMENT', segmentId: 'AB', fromPointId: 'A', toPointId: 'B', description: 'Draw side AB.', justification: 'Postulate 1', dependsOnNodeId: 'Post.1' },
+    { id: 'i32-s5', type: 'DRAW_SEGMENT', segmentId: 'BC', fromPointId: 'B', toPointId: 'C', description: 'Draw base BC.' },
+    { id: 'i32-s6', type: 'DRAW_SEGMENT', segmentId: 'CA', fromPointId: 'C', toPointId: 'A', description: 'Draw side CA.' },
+    { id: 'i32-s7', type: 'DRAW_CIRCLE', circleId: 'cC_CB', centerPointId: 'C', radiusPointId: 'B', description: 'Produce BC past C to D (Post. 2).' },
+    { id: 'i32-s8', type: 'INTERSECT_LINE_CIRCLE', segmentId: 'BC', circleId: 'cC_CB', pointId: 'D', label: 'D', pick: 'second', description: 'Mark point D forming exterior angle ACD.', justification: 'Postulate 2', dependsOnNodeId: 'Post.2' },
+    { id: 'i32-s9', type: 'DRAW_SEGMENT', segmentId: 'CD', fromPointId: 'C', toPointId: 'D', dashed: true, description: 'Draw produced extension CD.' },
+    // Construct CE || BA via Prop. I.31 on AC
+    { id: 'i32-s10', type: 'DRAW_CIRCLE', circleId: 'cC_CA', centerPointId: 'C', radiusPointId: 'A', description: 'Construct CE || BA (Prop. I.31): circle at C through A.', justification: 'Prop. I.31', dependsOnNodeId: 'I.31' },
+    { id: 'i32-s11', type: 'DRAW_CIRCLE', circleId: 'cA_AC', centerPointId: 'A', radiusPointId: 'C', description: 'Circle at A through C for equilateral apex K.' },
+    { id: 'i32-s12', type: 'INTERSECT_CIRCLES', circle1Id: 'cC_CA', circle2Id: 'cA_AC', pointId: 'K', label: 'K', pick: 'first', description: 'Mark equilateral apex K on CA.' },
+    { id: 'i32-s13', type: 'DRAW_SEGMENT', segmentId: 'KC', fromPointId: 'K', toPointId: 'C', dashed: true, description: 'Join KC.' },
+    { id: 'i32-s14', type: 'DRAW_SEGMENT', segmentId: 'KA', fromPointId: 'K', toPointId: 'A', dashed: true, description: 'Join KA.' },
+    { id: 'i32-s15', type: 'DRAW_CIRCLE', circleId: 'cA_AB', centerPointId: 'A', radiusPointId: 'B', description: 'Circle at A with radius AB.' },
+    { id: 'i32-s16', type: 'INTERSECT_LINE_CIRCLE', segmentId: 'KA', circleId: 'cA_AB', pointId: 'G1', label: 'G1', pick: 'second', description: 'Extend KA to circle cA_AB at G1.' },
+    { id: 'i32-s17', type: 'DRAW_CIRCLE', circleId: 'cK_G1', centerPointId: 'K', radiusPointId: 'G1', description: 'Circle at K through G1.' },
+    { id: 'i32-s18', type: 'INTERSECT_LINE_CIRCLE', segmentId: 'KC', circleId: 'cK_G1', pointId: 'V1', label: 'V1', pick: 'second', description: 'Transfer |AB| to CV1 along KC.' },
+    { id: 'i32-s19', type: 'DRAW_CIRCLE', circleId: 'cC_AB', centerPointId: 'C', radiusPointId: 'V1', description: 'Circle at C with radius |AB|.' },
+    { id: 'i32-s20', type: 'INTERSECT_LINE_CIRCLE', segmentId: 'KC', circleId: 'cC_CB', pointId: 'G2', label: 'G2', pick: 'second', description: 'Extend KC to circle cC_CB at G2.' },
+    { id: 'i32-s21', type: 'DRAW_CIRCLE', circleId: 'cK_G2', centerPointId: 'K', radiusPointId: 'G2', description: 'Circle at K through G2.' },
+    { id: 'i32-s22', type: 'INTERSECT_LINE_CIRCLE', segmentId: 'KA', circleId: 'cK_G2', pointId: 'V2', label: 'V2', pick: 'second', description: 'Transfer |BC| to AV2 along KA.' },
+    { id: 'i32-s23', type: 'DRAW_CIRCLE', circleId: 'cA_BC', centerPointId: 'A', radiusPointId: 'V2', description: 'Circle at A with radius |BC|.' },
+    { id: 'i32-s24', type: 'INTERSECT_CIRCLES', circle1Id: 'cC_AB', circle2Id: 'cA_BC', pointId: 'E', label: 'E', pick: 'second', description: 'Mark point E inside exterior angle ACD so CE || BA.', justification: 'Prop. I.31', dependsOnNodeId: 'I.31' },
+    { id: 'i32-s25', type: 'DRAW_SEGMENT', segmentId: 'CE', fromPointId: 'C', toPointId: 'E', description: 'Draw ray CE parallel to BA.' },
+    { id: 'i32-s26', type: 'HIGHLIGHT_POLYGON', polygonId: 'triABC', vertexPointIds: ['A', 'B', 'C'], description: 'Highlight triangle ABC.' },
+    { id: 'i32-s27', type: 'ASSERT_EQUAL', assertionKind: 'ANGLE', left: ['B', 'A', 'C'], right: ['A', 'C', 'E'], description: 'Since CE || BA, alternate interior angles BAC and ACE are equal (Prop. I.29).', justification: 'Prop. I.29', dependsOnNodeId: 'I.29' },
+    { id: 'i32-s28', type: 'ASSERT_EQUAL', assertionKind: 'ANGLE', left: ['A', 'B', 'C'], right: ['E', 'C', 'D'], description: 'Since CE || BA, corresponding angles ABC and ECD are equal; hence ∠ACD = ∠BAC + ∠ABC (CN.2) and ∠A + ∠B + ∠C = 2R (I.13).', justification: 'Prop. I.29, CN.2 &amp; I.13', dependsOnNodeId: 'I.13' },
+  ],
+});
+&nbsp;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
+                at 2026-12-19T16:00:38.229Z
+            </div>
+        <script src="../../prettify.js"></script>
+        <script>
+            window.onload = function () {
+                prettyPrint();
+            };
+        </script>
+        <script src="../../sorter.js"></script>
+        <script src="../../block-navigation.js"></script>
+    </body>
+</html>
+    
