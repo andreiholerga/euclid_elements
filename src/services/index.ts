@@ -75,3 +75,10 @@ export {
   BOOK1_CATALOG,
   buildBook1DAG,
 } from './book1/propositions.ts';
+export {
+  type TreeCategoryFilter,
+  type DependencyHighlightState,
+  buildBook1TreeLayout,
+  computeDependencyHighlight,
+} from './book1/treeService.ts';
+export type { DagLayoutResult, DagNodeLayout, DagEdgeLayout, DAG } from '../core/index.ts';
