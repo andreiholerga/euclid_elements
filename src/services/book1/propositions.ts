@@ -16,6 +16,14 @@ import {
   PROP_I_12,
 } from './bisectorPerpProps.ts';
 import {
+  PROP_I_27,
+  PROP_I_28,
+  PROP_I_29,
+  PROP_I_30,
+  PROP_I_31,
+  PROP_I_32,
+} from './parallelProps.ts';
+import {
   PROP_I_4,
   PROP_I_5,
   PROP_I_6,
@@ -620,6 +628,12 @@ export {
   PROP_I_16,
   PROP_I_22,
   PROP_I_23,
+  PROP_I_27,
+  PROP_I_28,
+  PROP_I_29,
+  PROP_I_30,
+  PROP_I_31,
+  PROP_I_32,
 };
 
 /**
@@ -644,6 +658,12 @@ export const BOOK1_PROPOSITIONS: readonly ProofDefinition[] = Object.freeze([
   PROP_I_16,
   PROP_I_22,
   PROP_I_23,
+  PROP_I_27,
+  PROP_I_28,
+  PROP_I_29,
+  PROP_I_30,
+  PROP_I_31,
+  PROP_I_32,
 ]);
 
 /**
