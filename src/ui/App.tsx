@@ -8,6 +8,7 @@ import {
   executeProof,
   getAppMetadata,
 } from '../services/index.ts';
+import { AlgorithmStepList } from './AlgorithmStepList.tsx';
 import { AppShell } from './AppShell.tsx';
 import { DetailProofCanvas } from './DetailProofCanvas.tsx';
 import {
@@ -163,6 +164,16 @@ export function App() {
               onTogglePlay={handleTogglePlay}
               onResetPlayback={handleResetPlayback}
               onSpeedChange={setPlaybackSpeed}
+            />
+            <AlgorithmStepList
+              proof={selectedEntry}
+              execution={execution}
+              activeStepIndex={activeStepIndex}
+              onSelectStep={(idx) => {
+                setIsPlaying(false);
+                setActiveStepIndex(idx);
+              }}
+              onJumpToNode={(nodeId) => setSelectedId(nodeId)}
             />
           </div>
         </article>
