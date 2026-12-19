@@ -444,6 +444,126 @@ body,
   color: var(--accent-cobalt);
 }
 
+/* Detail Proof Canvas & Playback Controls */
+.proof-workspace-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.proof-canvas-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.proof-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.75rem;
+  background: var(--bg-subheader);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.proof-toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.playback-btn {
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  color: var(--ink-primary);
+  padding: 0.3rem 0.62rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.playback-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.playback-btn.is-primary {
+  background: var(--accent-cobalt);
+  border-color: var(--accent-cobalt);
+  color: #ffffff;
+}
+
+.proof-step-counter {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+  margin-right: 0.35rem;
+}
+
+.speed-pills {
+  display: inline-flex;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--bg-elevated);
+}
+
+.speed-pill {
+  border: 0;
+  background: transparent;
+  color: var(--ink-secondary);
+  padding: 0.25rem 0.48rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.speed-pill.is-active {
+  background: var(--bg-header);
+  color: var(--ink-inverse);
+}
+
+.proof-svg-frame {
+  display: flex;
+  flex-direction: column;
+}
+
+.proof-svg {
+  width: 100%;
+  height: auto;
+  max-height: 430px;
+  display: block;
+  background: #fffdf8;
+}
+
+.proof-canvas-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.85rem;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+}
+
+.proof-coord-pill {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  background: var(--accent-cobalt-soft);
+  color: var(--accent-cobalt);
+  white-space: nowrap;
+}
+
 @media (max-width: 900px) {
   .app-workspace {
     flex-direction: column;

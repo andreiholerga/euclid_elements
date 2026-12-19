@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   BOOK1_CATALOG,
   type TreeCategoryFilter,
@@ -9,6 +9,7 @@ import {
   getAppMetadata,
 } from '../services/index.ts';
 import { AppShell } from './AppShell.tsx';
+import { DetailProofCanvas } from './DetailProofCanvas.tsx';
 import {
   MasterTreeFooter,
   MasterTreeHeader,
@@ -29,6 +30,10 @@ export function App() {
   const [categoryFilter, setCategoryFilter] = useState<TreeCategoryFilter>('all');
   const [viewMode, setViewMode] = useState<MasterTreeViewMode>('dag');
 
+  const [activeStepIndex, setActiveStepIndex] = useState<number>(0);
+  const [isPlaying, setIsPlaying] = useState<boolean>(false);
+  const [playbackSpeed, setPlaybackSpeed] = useState<number>(1);
+
   const highlight = useMemo(
     () => computeDependencyHighlight(dag, selectedId, searchQuery, categoryFilter),
     [dag, selectedId, searchQuery, categoryFilter],
@@ -40,6 +45,47 @@ export function App() {
   );
 
   const execution = useMemo(() => executeProof(selectedEntry), [selectedEntry]);
+  const totalSteps = execution.steps.length;
+
+  useEffect(() => {
+    setActiveStepIndex(totalSteps > 0 ? totalSteps - 1 : -1);
+    setIsPlaying(false);
+  }, [selectedEntry.id, totalSteps]);
+
+  useEffect(() => {
+    if (!isPlaying || totalSteps === 0) {
+      return;
+    }
+    if (activeStepIndex >= totalSteps - 1) {
+      setIsPlaying(false);
+      return;
+    }
+    const timer = window.setInterval(() => {
+      setActiveStepIndex((prev) => {
+        if (prev >= totalSteps - 1) {
+          setIsPlaying(false);
+          return prev;
+        }
+        return prev + 1;
+      });
+    }, Math.max(240, 1150 / playbackSpeed));
+    return () => window.clearInterval(timer);
+  }, [isPlaying, activeStepIndex, totalSteps, playbackSpeed]);
+
+  const handleTogglePlay = () => {
+    if (totalSteps === 0) {
+      return;
+    }
+    if (!isPlaying && activeStepIndex >= totalSteps - 1) {
+      setActiveStepIndex(0);
+    }
+    setIsPlaying((playing) => !playing);
+  };
+
+  const handleResetPlayback = () => {
+    setIsPlaying(false);
+    setActiveStepIndex(-1);
+  };
 
   const handleResetFilters = () => {
     setSearchQuery('');
@@ -103,9 +149,22 @@ export function App() {
             </div>
           ) : null}
 
-          <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--ink-secondary)' }}>
-            Construction steps verified: <strong>{execution.ok ? execution.steps.length : 0}</strong>
-          </p>
+          <div className="proof-workspace-grid">
+            <DetailProofCanvas
+              proof={selectedEntry}
+              execution={execution}
+              activeStepIndex={activeStepIndex}
+              isPlaying={isPlaying}
+              playbackSpeed={playbackSpeed}
+              onStepIndexChange={(idx) => {
+                setIsPlaying(false);
+                setActiveStepIndex(idx);
+              }}
+              onTogglePlay={handleTogglePlay}
+              onResetPlayback={handleResetPlayback}
+              onSpeedChange={setPlaybackSpeed}
+            />
+          </div>
         </article>
       }
       footerLeft={<span>Euclid&apos;s Elements — Book I Foundations through Proposition I.48</span>}

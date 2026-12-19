@@ -81,4 +81,12 @@ export {
   buildBook1TreeLayout,
   computeDependencyHighlight,
 } from './book1/treeService.ts';
+export {
+  type SceneBounds,
+  type ViewportTransform,
+  computeSceneBounds,
+  createViewportTransform,
+  worldToCanvas,
+  canvasToWorld,
+} from './book1/canvasViewport.ts';
 export type { DagLayoutResult, DagNodeLayout, DagEdgeLayout, DAG } from '../core/index.ts';
