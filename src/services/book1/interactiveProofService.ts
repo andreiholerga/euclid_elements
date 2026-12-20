@@ -134,3 +134,62 @@ export function evaluateInteractiveProof(
     hasCustomOverrides: true,
   });
 }
+
+/**
+ * Navigation action for stepping through an executed proof's instruction trace.
+ */
+export type ProofStepNavAction = 'prev' | 'next' | 'start' | 'end';
+
+/**
+ * Computes the next clamped step index within a proof trace for keyboard and toolbar navigation.
+ *
+ * @param currentIndex - Current zero-based step index (`-1` means blank canvas before step 1).
+ * @param totalSteps - Total number of steps in the active proof trace.
+ * @param action - Navigation command (`'prev'`, `'next'`, `'start'`, or `'end'`).
+ * @returns Clamped target step index (or `-1` when `totalSteps === 0` or stepping before step 1).
+ */
+export function stepProofTraceIndex(
+  currentIndex: number,
+  totalSteps: number,
+  action: ProofStepNavAction,
+): number {
+  if (!Number.isInteger(totalSteps) || totalSteps < 0) {
+    throw new RangeError('Total steps must be a non-negative integer.');
+  }
+  if (totalSteps === 0) {
+    return -1;
+  }
+  switch (action) {
+    case 'start':
+      return 0;
+    case 'end':
+      return totalSteps - 1;
+    case 'prev':
+      return Math.max(-1, currentIndex - 1);
+    case 'next':
+      return Math.min(totalSteps - 1, currentIndex + 1);
+  }
+}
+
+/**
+ * Steps sequentially backward (`-1`) or forward (`1`) across an ordered list of Book I node IDs,
+ * wrapping cleanly at either end.
+ *
+ * @param orderedIds - Ordered list of catalog node IDs.
+ * @param currentId - Currently selected node ID.
+ * @param direction - Step direction (`-1` for previous, `1` for next).
+ * @returns Next selected node ID, or `currentId` if `orderedIds` is empty.
+ */
+export function stepCatalogNode(
+  orderedIds: readonly string[],
+  currentId: string,
+  direction: -1 | 1,
+): string {
+  if (orderedIds.length === 0) {
+    return currentId;
+  }
+  const index = orderedIds.indexOf(currentId);
+  const startIndex = index === -1 ? 0 : index;
+  const nextIndex = (startIndex + direction + orderedIds.length) % orderedIds.length;
+  return orderedIds[nextIndex];
+}

@@ -92,8 +92,11 @@ export {
 export {
   type DraggablePointSpec,
   type InteractiveProofEvaluation,
+  type ProofStepNavAction,
   extractDraggablePoints,
   updatePointOverride,
   evaluateInteractiveProof,
+  stepProofTraceIndex,
+  stepCatalogNode,
 } from './book1/interactiveProofService.ts';
 export type { DagLayoutResult, DagNodeLayout, DagEdgeLayout, DAG, Vec2 } from '../core/index.ts';

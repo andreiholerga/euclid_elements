@@ -1,4 +1,11 @@
-import { type PointerEvent as ReactPointerEvent, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  type KeyboardEvent as ReactKeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import {
   type DraggablePointSpec,
   type GeometricSceneState,
@@ -136,6 +143,7 @@ export function DetailProofCanvas({
     [referenceScene],
   );
   const viewport = lockedViewport ?? computedViewport;
+  const originCanvas = worldToCanvas(viewport, { x: 0, y: 0 });
 
   const clientToWorld = (clientX: number, clientY: number, activeVp: ViewportTransform): Vec2 | null => {
     const svgEl = svgRef.current;
@@ -230,6 +238,37 @@ export function DetailProofCanvas({
         ? { x: parsed, y: spec.currentCoords.y }
         : { x: spec.currentCoords.x, y: parsed };
     onVertexChange(spec.pointId, nextCoords);
+  };
+
+  const handlePointKeyDown = (
+    event: ReactKeyboardEvent<SVGGElement>,
+    pointId: string,
+    coords: Vec2,
+    isDraggable: boolean,
+  ) => {
+    if (!isDraggable || !event.key.startsWith('Arrow')) {
+      return;
+    }
+    event.preventDefault();
+    event.stopPropagation();
+    const step = event.shiftKey ? 0.5 : 0.2;
+    let dx = 0;
+    let dy = 0;
+    if (event.key === 'ArrowLeft') dx = -step;
+    else if (event.key === 'ArrowRight') dx = step;
+    else if (event.key === 'ArrowUp') dy = step;
+    else if (event.key === 'ArrowDown') dy = -step;
+
+    const nextCoords = {
+      x: Math.round((coords.x + dx) * 100) / 100,
+      y: Math.round((coords.y + dy) * 100) / 100,
+    };
+    setCoordDrafts((prev) => ({
+      ...prev,
+      [`${pointId}:x`]: nextCoords.x.toFixed(2),
+      [`${pointId}:y`]: nextCoords.y.toFixed(2),
+    }));
+    onVertexChange(pointId, nextCoords);
   };
 
   const activeTrace = clampedStepIndex >= 0 ? execution.steps[clampedStepIndex] : null;
@@ -349,6 +388,26 @@ export function DetailProofCanvas({
             </pattern>
           </defs>
           <rect x={0} y={0} width={SVG_WIDTH} height={SVG_HEIGHT} fill="url(#euclid-grid)" />
+          <g aria-hidden="true" opacity={0.45}>
+            <line
+              x1={0}
+              y1={originCanvas.y}
+              x2={SVG_WIDTH}
+              y2={originCanvas.y}
+              stroke="rgba(180, 165, 136, 0.45)"
+              strokeWidth={0.9}
+              strokeDasharray="3 5"
+            />
+            <line
+              x1={originCanvas.x}
+              y1={0}
+              x2={originCanvas.x}
+              y2={SVG_HEIGHT}
+              stroke="rgba(180, 165, 136, 0.45)"
+              strokeWidth={0.9}
+              strokeDasharray="3 5"
+            />
+          </g>
 
           {/* Highlighted Polygons */}
           {visibleScene.polygons.map((poly) => {
@@ -479,12 +538,22 @@ export function DetailProofCanvas({
               <g
                 key={pt.id}
                 transform={`translate(${c.x}, ${c.y})`}
+                className={pt.draggable ? 'svg-draggable-point' : undefined}
+                tabIndex={pt.draggable ? 0 : undefined}
+                role={pt.draggable ? 'button' : undefined}
+                data-draggable-vertex={pt.draggable ? 'true' : undefined}
+                aria-label={
+                  pt.draggable
+                    ? `Draggable vertex ${pt.label} at (${pt.coords.x.toFixed(2)}, ${pt.coords.y.toFixed(2)}). Use arrow keys to nudge.`
+                    : undefined
+                }
                 onMouseEnter={() => setHoveredPointId(pt.id)}
                 onMouseLeave={() => setHoveredPointId(null)}
                 onPointerDown={(e) => handlePointPointerDown(e, pt.id, pt.draggable)}
                 onPointerMove={(e) => handlePointPointerMove(e, pt.id)}
                 onPointerUp={(e) => handlePointPointerEnd(e, pt.id)}
                 onPointerCancel={(e) => handlePointPointerEnd(e, pt.id)}
+                onKeyDown={(e) => handlePointKeyDown(e, pt.id, pt.coords, pt.draggable)}
                 style={{
                   cursor: pt.draggable ? (isDragging ? 'grabbing' : 'grab') : 'default',
                   touchAction: pt.draggable ? 'none' : 'auto',

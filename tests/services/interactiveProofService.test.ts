@@ -8,6 +8,8 @@ import {
   evaluateInteractiveProof,
   executeProof,
   extractDraggablePoints,
+  stepCatalogNode,
+  stepProofTraceIndex,
   updatePointOverride,
 } from '../../src/services/index.ts';
 
@@ -114,5 +116,25 @@ describe('interactiveProofService', () => {
     expect(nanInput.ok).toBe(false);
     expect(nanInput.execution.ok).toBe(true);
     expect(nanInput.validationErrors[0]).toContain('Override "A"');
+  });
+
+  it('computes clamped proof step navigation indices cleanly', () => {
+    expect(() => stepProofTraceIndex(0, -1, 'next')).toThrow(RangeError);
+    expect(stepProofTraceIndex(0, 0, 'next')).toBe(-1);
+    expect(stepProofTraceIndex(-1, 5, 'start')).toBe(0);
+    expect(stepProofTraceIndex(0, 5, 'end')).toBe(4);
+    expect(stepProofTraceIndex(-1, 5, 'prev')).toBe(-1);
+    expect(stepProofTraceIndex(2, 5, 'prev')).toBe(1);
+    expect(stepProofTraceIndex(4, 5, 'next')).toBe(4);
+    expect(stepProofTraceIndex(1, 5, 'next')).toBe(2);
+  });
+
+  it('navigates sequentially across ordered Book I catalog IDs with wrap-around', () => {
+    const ids = ['Def.1', 'Post.1', 'I.1', 'I.47'];
+    expect(stepCatalogNode([], 'I.1', 1)).toBe('I.1');
+    expect(stepCatalogNode(ids, 'I.1', 1)).toBe('I.47');
+    expect(stepCatalogNode(ids, 'I.47', 1)).toBe('Def.1');
+    expect(stepCatalogNode(ids, 'Def.1', -1)).toBe('I.47');
+    expect(stepCatalogNode(ids, 'MISSING', 1)).toBe('Post.1');
   });
 });

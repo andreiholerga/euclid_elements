@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   BOOK1_CATALOG,
   type ProofExecutionResult,
@@ -11,6 +11,8 @@ import {
   executeProof,
   extractDraggablePoints,
   getAppMetadata,
+  stepCatalogNode,
+  stepProofTraceIndex,
   updatePointOverride,
 } from '../services/index.ts';
 import { AlgorithmStepList } from './AlgorithmStepList.tsx';
@@ -131,7 +133,7 @@ export function App() {
     return () => window.clearInterval(timer);
   }, [isPlaying, activeStepIndex, totalSteps, playbackSpeed]);
 
-  const handleTogglePlay = () => {
+  const handleTogglePlay = useCallback(() => {
     if (totalSteps === 0) {
       return;
     }
@@ -139,7 +141,103 @@ export function App() {
       setActiveStepIndex(0);
     }
     setIsPlaying((playing) => !playing);
-  };
+  }, [totalSteps, isPlaying, activeStepIndex]);
+
+  const orderedCatalogIds = useMemo(() => BOOK1_CATALOG.map((item) => item.id), []);
+
+  const handleSelectCatalogStep = useCallback(
+    (direction: -1 | 1) => {
+      setSelectedId((curr) => stepCatalogNode(orderedCatalogIds, curr, direction));
+    },
+    [orderedCatalogIds],
+  );
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.metaKey || event.ctrlKey || event.altKey) {
+        return;
+      }
+      const target = event.target as HTMLElement | null;
+      const tagName = target?.tagName ?? '';
+      if (
+        tagName === 'INPUT' ||
+        tagName === 'TEXTAREA' ||
+        tagName === 'SELECT' ||
+        target?.isContentEditable
+      ) {
+        if (event.key === 'Escape') {
+          target?.blur();
+        }
+        return;
+      }
+
+      if (target?.dataset.draggableVertex === 'true' && event.key.startsWith('Arrow')) {
+        return;
+      }
+
+      if (event.key === '/') {
+        event.preventDefault();
+        const searchEl = document.querySelector<HTMLInputElement>('.tree-search-input');
+        searchEl?.focus();
+        searchEl?.select();
+        return;
+      }
+
+      if (event.key === '[') {
+        event.preventDefault();
+        handleSelectCatalogStep(-1);
+        return;
+      }
+
+      if (event.key === ']') {
+        event.preventDefault();
+        handleSelectCatalogStep(1);
+        return;
+      }
+
+      if (event.key === 'ArrowRight' || event.key === 'l') {
+        event.preventDefault();
+        setIsPlaying(false);
+        setActiveStepIndex((prev) => stepProofTraceIndex(prev, totalSteps, 'next'));
+        return;
+      }
+
+      if (event.key === 'ArrowLeft' || event.key === 'h') {
+        event.preventDefault();
+        setIsPlaying(false);
+        setActiveStepIndex((prev) => stepProofTraceIndex(prev, totalSteps, 'prev'));
+        return;
+      }
+
+      if (event.key === 'Home') {
+        event.preventDefault();
+        setIsPlaying(false);
+        setActiveStepIndex(stepProofTraceIndex(activeStepIndex, totalSteps, 'start'));
+        return;
+      }
+
+      if (event.key === 'End') {
+        event.preventDefault();
+        setIsPlaying(false);
+        setActiveStepIndex(stepProofTraceIndex(activeStepIndex, totalSteps, 'end'));
+        return;
+      }
+
+      if (event.key === 'k' || (event.key === ' ' && tagName !== 'BUTTON' && target?.getAttribute('role') !== 'button')) {
+        event.preventDefault();
+        handleTogglePlay();
+        return;
+      }
+
+      if ((event.key === 'r' || event.key === 'R') && evaluation.hasCustomOverrides) {
+        event.preventDefault();
+        setPointOverrides({});
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [totalSteps, activeStepIndex, handleTogglePlay, handleSelectCatalogStep, evaluation.hasCustomOverrides]);
 
   const handleResetPlayback = () => {
     setIsPlaying(false);
@@ -186,9 +284,29 @@ export function App() {
       }
       detailContent={
         <article className="detail-card">
-          <span className={`badge badge-${selectedEntry.category}`}>{selectedEntry.category}</span>
+          <div className="detail-header-row">
+            <span className={`badge badge-${selectedEntry.category}`}>{selectedEntry.category}</span>
+            <div className="catalog-nav-group" role="group" aria-label="Browse Book I sequentially">
+              <button
+                type="button"
+                className="catalog-nav-btn"
+                title="Previous entry ([)"
+                onClick={() => handleSelectCatalogStep(-1)}
+              >
+                ← Prev
+              </button>
+              <button
+                type="button"
+                className="catalog-nav-btn"
+                title="Next entry (])"
+                onClick={() => handleSelectCatalogStep(1)}
+              >
+                Next →
+              </button>
+            </div>
+          </div>
           <h2 className="detail-heading">{selectedEntry.title}</h2>
-          <p className="detail-statement">{selectedEntry.statement}</p>
+          <blockquote className="detail-statement">{selectedEntry.statement}</blockquote>
 
           {selectedEntry.prerequisites.length > 0 ? (
             <div className="prereq-row">
@@ -242,7 +360,23 @@ export function App() {
           </div>
         </article>
       }
-      footerLeft={<span>Euclid&apos;s Elements — Book I Foundations through Proposition I.48</span>}
+      footerLeft={
+        <div className="shortcut-legend" aria-label="Keyboard shortcuts">
+          <span>Euclid&apos;s Elements — Book I</span>
+          <span className="shortcut-pill">
+            <kbd>←</kbd>/<kbd>→</kbd> Step
+          </span>
+          <span className="shortcut-pill">
+            <kbd>Space</kbd> Play
+          </span>
+          <span className="shortcut-pill">
+            <kbd>[</kbd>/<kbd>]</kbd> Proposition
+          </span>
+          <span className="shortcut-pill">
+            <kbd>/</kbd> Search
+          </span>
+        </div>
+      }
       footerRight={<span>{dag.nodeCount()} Nodes · {dag.edgeCount()} Dependency Edges</span>}
     />
   );
