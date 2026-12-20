@@ -564,6 +564,153 @@ body,
   white-space: nowrap;
 }
 
+.proof-drag-hint {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.proof-svg.is-dragging {
+  cursor: grabbing;
+}
+
+/* Validation Banner for Degenerate Vertex Configurations */
+.validation-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  padding: 0.6rem 0.9rem;
+  background: var(--accent-crimson-soft);
+  border-bottom: 1px solid rgba(185, 28, 28, 0.28);
+  color: var(--accent-crimson);
+  font-size: 0.83rem;
+}
+
+.validation-banner-copy {
+  flex: 1 1 260px;
+  line-height: 1.4;
+}
+
+.validation-banner-copy span {
+  color: var(--ink-secondary);
+}
+
+.validation-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.validation-action-btn {
+  border: 1px solid rgba(185, 28, 28, 0.38);
+  background: var(--bg-elevated);
+  color: var(--accent-crimson);
+  border-radius: 6px;
+  padding: 0.28rem 0.62rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.validation-action-btn:hover {
+  background: rgba(185, 28, 28, 0.08);
+}
+
+.validation-action-btn.is-primary {
+  background: var(--accent-crimson);
+  border-color: var(--accent-crimson);
+  color: #ffffff;
+}
+
+.validation-action-btn.is-primary:hover {
+  filter: brightness(0.95);
+}
+
+/* Draggable Vertices Strip */
+.draggable-vertices-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.55rem 0.85rem;
+  background: var(--bg-subheader);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.draggable-vertices-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.vertex-control-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.24rem 0.48rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.vertex-control-chip.is-modified {
+  border-color: rgba(29, 78, 216, 0.45);
+}
+
+.vertex-control-chip.is-dragging {
+  border-color: var(--accent-cobalt);
+  box-shadow: 0 0 0 2px var(--accent-cobalt-soft);
+}
+
+.vertex-chip-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 999px;
+  background: var(--accent-cobalt);
+  color: #ffffff;
+  font-family: var(--font-serif);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.vertex-coord-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.vertex-coord-input {
+  width: 3.45rem;
+  padding: 0.14rem 0.28rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  text-align: right;
+}
+
+.vertex-coord-input:focus {
+  outline: 2px solid var(--accent-cobalt);
+  outline-offset: 1px;
+}
+
+.reset-vertices-btn {
+  font-size: 0.76rem;
+}
+
 /* Algorithm Step List */
 .algorithm-list-card {
   background: var(--bg-surface);

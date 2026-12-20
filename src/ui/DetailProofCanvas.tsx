@@ -1,8 +1,12 @@
-import { useEffect, useMemo, useState } from 'react';
+import { type PointerEvent as ReactPointerEvent, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  type DraggablePointSpec,
   type GeometricSceneState,
   type ProofDefinition,
   type ProofExecutionResult,
+  type Vec2,
+  type ViewportTransform,
+  canvasToWorld,
   computeSceneBounds,
   createViewportTransform,
   worldToCanvas,
@@ -17,10 +21,16 @@ export interface DetailProofCanvasProps {
   readonly activeStepIndex: number;
   readonly isPlaying: boolean;
   readonly playbackSpeed: number;
+  readonly draggablePoints: readonly DraggablePointSpec[];
+  readonly hasCustomOverrides: boolean;
+  readonly validationErrors: readonly string[];
   readonly onStepIndexChange: (index: number) => void;
   readonly onTogglePlay: () => void;
   readonly onResetPlayback: () => void;
   readonly onSpeedChange: (speed: number) => void;
+  readonly onVertexChange: (pointId: string, coords: Vec2) => void;
+  readonly onRevertLastValid: () => void;
+  readonly onResetVertices: () => void;
 }
 
 const SVG_WIDTH = 680;
@@ -54,13 +64,23 @@ export function DetailProofCanvas({
   activeStepIndex,
   isPlaying,
   playbackSpeed,
+  draggablePoints,
+  hasCustomOverrides,
+  validationErrors,
   onStepIndexChange,
   onTogglePlay,
   onResetPlayback,
   onSpeedChange,
+  onVertexChange,
+  onRevertLastValid,
+  onResetVertices,
 }: DetailProofCanvasProps) {
   const [animProgress, setAnimProgress] = useState<number>(1);
   const [hoveredPointId, setHoveredPointId] = useState<string | null>(null);
+  const [draggingPointId, setDraggingPointId] = useState<string | null>(null);
+  const [lockedViewport, setLockedViewport] = useState<ViewportTransform | null>(null);
+  const [coordDrafts, setCoordDrafts] = useState<Record<string, string>>({});
+  const svgRef = useRef<SVGSVGElement | null>(null);
 
   const totalSteps = execution.steps.length;
   const clampedStepIndex =
@@ -90,6 +110,18 @@ export function DetailProofCanvas({
     return () => cancelAnimationFrame(frameId);
   }, [proof.id, clampedStepIndex, playbackSpeed]);
 
+  useEffect(() => {
+    setDraggingPointId(null);
+    setLockedViewport(null);
+    setCoordDrafts({});
+  }, [proof.id]);
+
+  useEffect(() => {
+    if (!hasCustomOverrides && validationErrors.length === 0) {
+      setCoordDrafts({});
+    }
+  }, [hasCustomOverrides, validationErrors.length]);
+
   const referenceScene: GeometricSceneState = useMemo(() => {
     if (execution.ok) {
       return execution.finalScene;
@@ -99,10 +131,106 @@ export function DetailProofCanvas({
       : { points: {}, segments: {}, circles: {}, polygons: [], assertions: [] };
   }, [execution, totalSteps]);
 
-  const viewport = useMemo(
+  const computedViewport = useMemo(
     () => createViewportTransform(computeSceneBounds(referenceScene), SVG_WIDTH, SVG_HEIGHT, 38),
     [referenceScene],
   );
+  const viewport = lockedViewport ?? computedViewport;
+
+  const clientToWorld = (clientX: number, clientY: number, activeVp: ViewportTransform): Vec2 | null => {
+    const svgEl = svgRef.current;
+    if (!svgEl) {
+      return null;
+    }
+    const rect = svgEl.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) {
+      return null;
+    }
+    const canvasX = ((clientX - rect.left) / rect.width) * SVG_WIDTH;
+    const canvasY = ((clientY - rect.top) / rect.height) * SVG_HEIGHT;
+    const worldPt = canvasToWorld(activeVp, { x: canvasX, y: canvasY });
+    return {
+      x: Math.round(worldPt.x * 100) / 100,
+      y: Math.round(worldPt.y * 100) / 100,
+    };
+  };
+
+  const handlePointPointerDown = (
+    event: ReactPointerEvent<SVGGElement>,
+    pointId: string,
+    isDraggable: boolean,
+  ) => {
+    if (!isDraggable) {
+      return;
+    }
+    event.preventDefault();
+    event.stopPropagation();
+    if (typeof event.currentTarget.setPointerCapture === 'function') {
+      event.currentTarget.setPointerCapture(event.pointerId);
+    }
+    setDraggingPointId(pointId);
+    setLockedViewport(viewport);
+    setHoveredPointId(pointId);
+  };
+
+  const handlePointPointerMove = (event: ReactPointerEvent<SVGGElement>, pointId: string) => {
+    if (draggingPointId !== pointId) {
+      return;
+    }
+    const nextWorld = clientToWorld(event.clientX, event.clientY, lockedViewport ?? viewport);
+    if (!nextWorld) {
+      return;
+    }
+    setCoordDrafts((prev) => ({
+      ...prev,
+      [`${pointId}:x`]: nextWorld.x.toFixed(2),
+      [`${pointId}:y`]: nextWorld.y.toFixed(2),
+    }));
+    onVertexChange(pointId, nextWorld);
+  };
+
+  const handlePointPointerEnd = (event: ReactPointerEvent<SVGGElement>, pointId: string) => {
+    if (draggingPointId !== pointId) {
+      return;
+    }
+    if (
+      typeof event.currentTarget.hasPointerCapture === 'function' &&
+      event.currentTarget.hasPointerCapture(event.pointerId)
+    ) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+    setDraggingPointId(null);
+    setLockedViewport(null);
+  };
+
+  const handleCoordinateInput = (
+    spec: DraggablePointSpec,
+    axis: 'x' | 'y',
+    rawValue: string,
+    commitIncomplete: boolean,
+  ) => {
+    const key = `${spec.pointId}:${axis}`;
+    setCoordDrafts((prev) => ({ ...prev, [key]: rawValue }));
+
+    const trimmed = rawValue.trim();
+    if (trimmed === '' || trimmed === '-' || trimmed === '.' || trimmed === '-.') {
+      if (commitIncomplete) {
+        const nextCoords =
+          axis === 'x'
+            ? { x: Number.NaN, y: spec.currentCoords.y }
+            : { x: spec.currentCoords.x, y: Number.NaN };
+        onVertexChange(spec.pointId, nextCoords);
+      }
+      return;
+    }
+
+    const parsed = Number(trimmed);
+    const nextCoords =
+      axis === 'x'
+        ? { x: parsed, y: spec.currentCoords.y }
+        : { x: spec.currentCoords.x, y: parsed };
+    onVertexChange(spec.pointId, nextCoords);
+  };
 
   const activeTrace = clampedStepIndex >= 0 ? execution.steps[clampedStepIndex] : null;
   const visibleScene: GeometricSceneState = activeTrace
@@ -181,10 +309,32 @@ export function DetailProofCanvas({
         </div>
       </div>
 
+      {validationErrors.length > 0 ? (
+        <div className="validation-banner" role="alert" aria-live="polite">
+          <div className="validation-banner-copy">
+            <strong>Degenerate geometric configuration:</strong> {validationErrors[0]}{' '}
+            <span>Showing the last valid construction.</span>
+          </div>
+          <div className="validation-banner-actions">
+            <button type="button" className="validation-action-btn" onClick={onRevertLastValid}>
+              Revert Last Valid
+            </button>
+            <button
+              type="button"
+              className="validation-action-btn is-primary"
+              onClick={onResetVertices}
+            >
+              Reset Defaults
+            </button>
+          </div>
+        </div>
+      ) : null}
+
       <div className="proof-svg-frame">
         <svg
+          ref={svgRef}
           viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
-          className="proof-svg"
+          className={`proof-svg${draggingPointId ? ' is-dragging' : ''}`}
           role="img"
           aria-label={`Geometric construction diagram for ${proof.title}`}
         >
@@ -323,6 +473,7 @@ export function DetailProofCanvas({
                 activeInstr?.type === 'INTERSECT_LINES') &&
               activeInstr.pointId === pt.id;
             const isHovered = hoveredPointId === pt.id;
+            const isDragging = draggingPointId === pt.id;
 
             return (
               <g
@@ -330,8 +481,24 @@ export function DetailProofCanvas({
                 transform={`translate(${c.x}, ${c.y})`}
                 onMouseEnter={() => setHoveredPointId(pt.id)}
                 onMouseLeave={() => setHoveredPointId(null)}
-                style={{ cursor: 'default' }}
+                onPointerDown={(e) => handlePointPointerDown(e, pt.id, pt.draggable)}
+                onPointerMove={(e) => handlePointPointerMove(e, pt.id)}
+                onPointerUp={(e) => handlePointPointerEnd(e, pt.id)}
+                onPointerCancel={(e) => handlePointPointerEnd(e, pt.id)}
+                style={{
+                  cursor: pt.draggable ? (isDragging ? 'grabbing' : 'grab') : 'default',
+                  touchAction: pt.draggable ? 'none' : 'auto',
+                }}
               >
+                {pt.draggable ? (
+                  <circle
+                    r={isDragging ? 13 : isHovered ? 11.5 : 9.5}
+                    fill="rgba(29, 78, 216, 0.08)"
+                    stroke={isDragging ? '#1d4ed8' : 'rgba(29, 78, 216, 0.45)'}
+                    strokeWidth={isDragging ? 1.8 : 1.15}
+                    strokeDasharray={isDragging ? undefined : '2.5 2.5'}
+                  />
+                ) : null}
                 {isNewlyConstructed ? (
                   <circle
                     r={6 + 10 * (1 - animProgress)}
@@ -342,7 +509,7 @@ export function DetailProofCanvas({
                   />
                 ) : null}
                 <circle
-                  r={isHovered ? 6.5 : pt.draggable ? 5.2 : 4.2}
+                  r={isDragging ? 7.2 : isHovered ? 6.5 : pt.draggable ? 5.4 : 4.2}
                   fill={pt.draggable ? '#1d4ed8' : '#047857'}
                   stroke="#ffffff"
                   strokeWidth={1.8}
@@ -375,8 +542,70 @@ export function DetailProofCanvas({
               {hoveredPoint.label} ({hoveredPoint.coords.x.toFixed(2)},{' '}
               {hoveredPoint.coords.y.toFixed(2)})
             </span>
+          ) : draggablePoints.length > 0 ? (
+            <span className="proof-drag-hint">Drag blue vertices to recompute</span>
           ) : null}
         </div>
+
+        {draggablePoints.length > 0 ? (
+          <div className="draggable-vertices-bar" aria-label="Draggable Starting Vertices">
+            <div className="draggable-vertices-list">
+              {draggablePoints.map((spec) => {
+                const xKey = `${spec.pointId}:x`;
+                const yKey = `${spec.pointId}:y`;
+                const xDisplay = coordDrafts[xKey] ?? spec.currentCoords.x.toFixed(2);
+                const yDisplay = coordDrafts[yKey] ?? spec.currentCoords.y.toFixed(2);
+
+                return (
+                  <div
+                    key={spec.pointId}
+                    className={`vertex-control-chip${
+                      draggingPointId === spec.pointId ? ' is-dragging' : ''
+                    }${spec.isOverridden ? ' is-modified' : ''}`}
+                  >
+                    <span className="vertex-chip-badge">{spec.label}</span>
+                    <label className="vertex-coord-label">
+                      <span>x</span>
+                      <input
+                        type="text"
+                        inputMode="decimal"
+                        aria-label={`Vertex ${spec.label} X coordinate`}
+                        className="vertex-coord-input"
+                        value={xDisplay}
+                        onChange={(e) => handleCoordinateInput(spec, 'x', e.target.value, false)}
+                        onBlur={(e) => handleCoordinateInput(spec, 'x', e.target.value, true)}
+                      />
+                    </label>
+                    <label className="vertex-coord-label">
+                      <span>y</span>
+                      <input
+                        type="text"
+                        inputMode="decimal"
+                        aria-label={`Vertex ${spec.label} Y coordinate`}
+                        className="vertex-coord-input"
+                        value={yDisplay}
+                        onChange={(e) => handleCoordinateInput(spec, 'y', e.target.value, false)}
+                        onBlur={(e) => handleCoordinateInput(spec, 'y', e.target.value, true)}
+                      />
+                    </label>
+                  </div>
+                );
+              })}
+            </div>
+            {hasCustomOverrides ? (
+              <button
+                type="button"
+                className="playback-btn reset-vertices-btn"
+                onClick={() => {
+                  setCoordDrafts({});
+                  onResetVertices();
+                }}
+              >
+                Reset Vertices
+              </button>
+            ) : null}
+          </div>
+        ) : null}
       </div>
     </section>
   );

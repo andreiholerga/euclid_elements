@@ -89,4 +89,11 @@ export {
   worldToCanvas,
   canvasToWorld,
 } from './book1/canvasViewport.ts';
-export type { DagLayoutResult, DagNodeLayout, DagEdgeLayout, DAG } from '../core/index.ts';
+export {
+  type DraggablePointSpec,
+  type InteractiveProofEvaluation,
+  extractDraggablePoints,
+  updatePointOverride,
+  evaluateInteractiveProof,
+} from './book1/interactiveProofService.ts';
+export type { DagLayoutResult, DagNodeLayout, DagEdgeLayout, DAG, Vec2 } from '../core/index.ts';

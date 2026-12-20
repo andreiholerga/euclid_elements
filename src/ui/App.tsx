@@ -1,12 +1,17 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   BOOK1_CATALOG,
+  type ProofExecutionResult,
   type TreeCategoryFilter,
+  type Vec2,
   buildBook1DAG,
   buildBook1TreeLayout,
   computeDependencyHighlight,
+  evaluateInteractiveProof,
   executeProof,
+  extractDraggablePoints,
   getAppMetadata,
+  updatePointOverride,
 } from '../services/index.ts';
 import { AlgorithmStepList } from './AlgorithmStepList.tsx';
 import { AppShell } from './AppShell.tsx';
@@ -34,6 +39,11 @@ export function App() {
   const [activeStepIndex, setActiveStepIndex] = useState<number>(0);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [playbackSpeed, setPlaybackSpeed] = useState<number>(1);
+  const [pointOverrides, setPointOverrides] = useState<Readonly<Record<string, Vec2>>>({});
+  const [lastValidState, setLastValidState] = useState<{
+    readonly proofId: string;
+    readonly execution: ProofExecutionResult;
+  } | null>(null);
 
   const highlight = useMemo(
     () => computeDependencyHighlight(dag, selectedId, searchQuery, categoryFilter),
@@ -45,13 +55,61 @@ export function App() {
     [dag, highlight.selectedId],
   );
 
-  const execution = useMemo(() => executeProof(selectedEntry), [selectedEntry]);
+  const baselineExecution = useMemo(() => executeProof(selectedEntry), [selectedEntry]);
+  const priorValidExecution =
+    lastValidState?.proofId === selectedEntry.id ? lastValidState.execution : baselineExecution;
+
+  const evaluation = useMemo(
+    () => evaluateInteractiveProof(selectedEntry, pointOverrides, priorValidExecution),
+    [selectedEntry, pointOverrides, priorValidExecution],
+  );
+  const execution = evaluation.execution;
   const totalSteps = execution.steps.length;
 
+  const draggablePoints = useMemo(
+    () =>
+      extractDraggablePoints(
+        selectedEntry,
+        evaluation.ok ? evaluation.appliedOverrides : pointOverrides,
+      ),
+    [selectedEntry, evaluation.ok, evaluation.appliedOverrides, pointOverrides],
+  );
+
   useEffect(() => {
-    setActiveStepIndex(totalSteps > 0 ? totalSteps - 1 : -1);
+    if (evaluation.ok && evaluation.execution.ok) {
+      setLastValidState({ proofId: selectedEntry.id, execution: evaluation.execution });
+    }
+  }, [selectedEntry.id, evaluation.ok, evaluation.execution]);
+
+  useEffect(() => {
+    setActiveStepIndex(selectedEntry.steps.length > 0 ? selectedEntry.steps.length - 1 : -1);
     setIsPlaying(false);
-  }, [selectedEntry.id, totalSteps]);
+    setPointOverrides({});
+  }, [selectedEntry.id, selectedEntry.steps.length]);
+
+  const handleVertexChange = (pointId: string, nextCoords: Vec2) => {
+    setIsPlaying(false);
+    setPointOverrides((prev) => updatePointOverride(prev, pointId, nextCoords));
+  };
+
+  const handleRevertLastValid = () => {
+    if (!priorValidExecution.ok) {
+      setPointOverrides({});
+      return;
+    }
+    const restored: Record<string, Vec2> = {};
+    for (const spec of extractDraggablePoints(selectedEntry)) {
+      const validPt = priorValidExecution.finalScene.points[spec.pointId];
+      if (validPt) {
+        restored[spec.pointId] = validPt.coords;
+      }
+    }
+    setPointOverrides(restored);
+  };
+
+  const handleResetVertices = () => {
+    setPointOverrides({});
+  };
 
   useEffect(() => {
     if (!isPlaying || totalSteps === 0) {
@@ -157,6 +215,9 @@ export function App() {
               activeStepIndex={activeStepIndex}
               isPlaying={isPlaying}
               playbackSpeed={playbackSpeed}
+              draggablePoints={draggablePoints}
+              hasCustomOverrides={evaluation.hasCustomOverrides}
+              validationErrors={evaluation.validationErrors}
               onStepIndexChange={(idx) => {
                 setIsPlaying(false);
                 setActiveStepIndex(idx);
@@ -164,6 +225,9 @@ export function App() {
               onTogglePlay={handleTogglePlay}
               onResetPlayback={handleResetPlayback}
               onSpeedChange={setPlaybackSpeed}
+              onVertexChange={handleVertexChange}
+              onRevertLastValid={handleRevertLastValid}
+              onResetVertices={handleResetVertices}
             />
             <AlgorithmStepList
               proof={selectedEntry}
