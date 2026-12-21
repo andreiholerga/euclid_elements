@@ -49,11 +49,21 @@ export function AlgorithmStepList({
   onSelectStep,
   onJumpToNode,
 }: AlgorithmStepListProps) {
+  const listRef = useRef<HTMLDivElement | null>(null);
   const activeItemRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (activeItemRef.current && typeof activeItemRef.current.scrollIntoView === 'function') {
-      activeItemRef.current.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    const container = listRef.current;
+    const item = activeItemRef.current;
+    if (!container || !item) {
+      return;
+    }
+    const itemTop = item.offsetTop;
+    const itemBottom = itemTop + item.offsetHeight;
+    if (itemTop < container.scrollTop) {
+      container.scrollTop = itemTop;
+    } else if (itemBottom > container.scrollTop + container.clientHeight) {
+      container.scrollTop = itemBottom - container.clientHeight;
     }
   }, [proof.id, activeStepIndex]);
 
@@ -82,7 +92,7 @@ export function AlgorithmStepList({
         ) : null}
       </div>
 
-      <div className="algorithm-steps">
+      <div ref={listRef} className="algorithm-steps">
         {proof.steps.map((step, idx) => {
           const isFailed = !execution.ok && execution.failedStepIndex === idx;
           const isActive = idx === activeStepIndex;
