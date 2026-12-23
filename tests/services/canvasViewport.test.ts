@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { approxEqual, vec2, vec2Equals } from '../../src/core/index.ts';
-import { PROP_I_1 } from '../../src/services/book1/propositions.ts';
+import { BOOK1_FOUNDATIONS } from '../../src/services/book1/foundations.ts';
+import { PROP_I_1, PROP_I_14, PROP_I_47 } from '../../src/services/book1/propositions.ts';
 import {
   canvasToWorld,
   computeSceneBounds,
@@ -40,6 +41,114 @@ describe('services/book1/canvasViewport', () => {
       expect(bounds.minX).toBeLessThan(-6);
       expect(bounds.maxX).toBeGreaterThan(6);
     }
+  });
+
+  it('frames complex proofs tightly when auxiliary circles and helper points are excluded', () => {
+    const i47 = executeProof(PROP_I_47);
+    expect(i47.ok).toBe(true);
+    if (i47.ok) {
+      const fullBounds = computeSceneBounds(i47.finalScene);
+      const focusedSetBounds = computeSceneBounds(i47.finalScene, {
+        includeAuxiliaryCircles: false,
+        focusPointIds: new Set(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'K', 'L', 'M']),
+        marginRatio: 0.16,
+        minMargin: 1,
+      });
+      const focusedArrayBounds = computeSceneBounds(i47.finalScene, {
+        includeAuxiliaryCircles: false,
+        focusPointIds: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'K', 'L', 'M'],
+        marginRatio: 0.16,
+        minMargin: 1,
+      });
+
+      expect(focusedArrayBounds).toEqual(focusedSetBounds);
+      // Focused bounds dramatically tighten the framing compared to raw auxiliary circles
+      const fullWidth = fullBounds.maxX - fullBounds.minX;
+      const focusedWidth = focusedSetBounds.maxX - focusedSetBounds.minX;
+      expect(focusedWidth).toBeLessThan(fullWidth * 0.55);
+
+      // Unknown focusPointIds fall back cleanly to all scene points
+      const fallbackBounds = computeSceneBounds(i47.finalScene, {
+        includeAuxiliaryCircles: false,
+        focusPointIds: ['NON_EXISTENT'],
+      });
+      expect(fallbackBounds.maxX - fallbackBounds.minX).toBeGreaterThan(focusedWidth);
+    }
+  });
+
+  it('preserves full circle framing for circle-centric scenes while trimming multi-segment scenes', () => {
+    const def15 = BOOK1_FOUNDATIONS.find((entry) => entry.id === 'Def.15');
+    expect(def15).toBeDefined();
+    if (def15) {
+      const result = executeProof(def15);
+      expect(result.ok).toBe(true);
+      if (result.ok) {
+        const focusedBounds = computeSceneBounds(result.finalScene, {
+          includeAuxiliaryCircles: false,
+        });
+        // Circle at (0,0) with radius 3 must still remain enclosed
+        expect(focusedBounds.minX).toBeLessThan(-3);
+        expect(focusedBounds.maxX).toBeGreaterThan(3);
+        expect(focusedBounds.minY).toBeLessThan(-3);
+        expect(focusedBounds.maxY).toBeGreaterThan(3);
+      }
+    }
+
+    // I.14 has 1 circle, 0 polygons, and 3 solid segments (not circle-centric)
+    const i14 = executeProof(PROP_I_14);
+    expect(i14.ok).toBe(true);
+    if (i14.ok) {
+      const fullBounds = computeSceneBounds(i14.finalScene);
+      const focusedBounds = computeSceneBounds(i14.finalScene, {
+        includeAuxiliaryCircles: false,
+      });
+      expect(focusedBounds.minY).toBeGreaterThan(fullBounds.minY);
+    }
+
+    // 1 circle + 1 polygon should not be treated as circle-centric
+    const polyCircleScene: GeometricSceneState = {
+      points: {
+        A: { id: 'A', label: 'A', coords: vec2(0, 0), draggable: true },
+        B: { id: 'B', label: 'B', coords: vec2(2, 0), draggable: true },
+        C: { id: 'C', label: 'C', coords: vec2(1, 2), draggable: false },
+      },
+      segments: {},
+      circles: {
+        cA: {
+          id: 'cA',
+          centerPointId: 'A',
+          radiusPointId: 'B',
+          circle: { center: vec2(0, 0), radius: 10 },
+        },
+      },
+      polygons: [
+        {
+          id: 'tri',
+          vertexPointIds: ['A', 'B', 'C'],
+          points: [vec2(0, 0), vec2(2, 0), vec2(1, 2)],
+          fillColor: 'rgba(29, 78, 216, 0.12)',
+        },
+      ],
+      assertions: [],
+    };
+    const polyBounds = computeSceneBounds(polyCircleScene, { includeAuxiliaryCircles: false });
+    expect(polyBounds.maxX).toBeLessThan(6);
+  });
+
+  it('validates computeSceneBounds margin options', () => {
+    const emptyScene: GeometricSceneState = {
+      points: {},
+      segments: {},
+      circles: {},
+      polygons: [],
+      assertions: [],
+    };
+    expect(() => computeSceneBounds(emptyScene, { marginRatio: -0.1 })).toThrow(RangeError);
+    expect(() => computeSceneBounds(emptyScene, { marginRatio: Number.NaN })).toThrow(RangeError);
+    expect(() => computeSceneBounds(emptyScene, { minMargin: -1 })).toThrow(RangeError);
+    expect(() => computeSceneBounds(emptyScene, { minMargin: Number.POSITIVE_INFINITY })).toThrow(
+      RangeError,
+    );
   });
 
   it('projects world coordinates to canvas and back losslessly', () => {

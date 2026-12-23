@@ -77,7 +77,10 @@ export {
 } from './book1/propositions.ts';
 export {
   type TreeCategoryFilter,
+  type Book1TreeLayoutDirection,
+  type Book1TreeLayoutOptions,
   type DependencyHighlightState,
+  FULLSCREEN_TREE_LAYOUT_OPTIONS,
   buildBook1TreeLayout,
   computeDependencyHighlight,
 } from './book1/treeService.ts';

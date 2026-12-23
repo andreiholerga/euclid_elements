@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { DAG } from '../../src/core/index.ts';
 import { buildBook1DAG } from '../../src/services/book1/propositions.ts';
 import {
+  type Book1TreeLayoutDirection,
+  FULLSCREEN_TREE_LAYOUT_OPTIONS,
   buildBook1TreeLayout,
   computeDependencyHighlight,
 } from '../../src/services/book1/treeService.ts';
@@ -22,6 +24,48 @@ describe('services/book1/treeService', () => {
     expect(state.directPrereqIds.has('Def.15')).toBe(true);
     expect(state.directDependentIds.has('I.2')).toBe(true);
     expect(state.orderedMatches).toHaveLength(44);
+  });
+
+  it('supports spacious full-screen spacing, horizontal orientation, and validates options', () => {
+    const dag = buildBook1DAG();
+    const compact = buildBook1TreeLayout(dag);
+    const spacious = buildBook1TreeLayout(dag, FULLSCREEN_TREE_LAYOUT_OPTIONS);
+
+    expect(spacious.nodes).toHaveLength(44);
+    expect(spacious.width).toBeGreaterThan(compact.width);
+    expect(spacious.height).toBeLessThan(compact.height);
+
+    const horizontal = buildBook1TreeLayout(dag, {
+      horizontalSpacing: 140,
+      verticalSpacing: 180,
+      paddingX: 40,
+      paddingY: 60,
+      direction: 'horizontal',
+    });
+    const verticalSame = buildBook1TreeLayout(dag, {
+      horizontalSpacing: 140,
+      verticalSpacing: 180,
+      paddingX: 40,
+      paddingY: 60,
+      direction: 'vertical',
+    });
+
+    expect(horizontal.width).toBe(verticalSame.height);
+    expect(horizontal.height).toBe(verticalSame.width);
+    expect(horizontal.nodeMap['I.47'].x).toBe(verticalSame.nodeMap['I.47'].y);
+    expect(horizontal.nodeMap['I.47'].y).toBe(verticalSame.nodeMap['I.47'].x);
+    expect(horizontal.edges[0].x1).toBe(verticalSame.edges[0].y1);
+    expect(horizontal.edges[0].y1).toBe(verticalSame.edges[0].x1);
+    expect(horizontal.edges[0].x2).toBe(verticalSame.edges[0].y2);
+    expect(horizontal.edges[0].y2).toBe(verticalSame.edges[0].x2);
+
+    expect(() =>
+      buildBook1TreeLayout(dag, {
+        direction: 'diagonal' as unknown as Book1TreeLayoutDirection,
+      }),
+    ).toThrow(RangeError);
+    expect(() => buildBook1TreeLayout(dag, { horizontalSpacing: 0 })).toThrow(RangeError);
+    expect(() => buildBook1TreeLayout(dag, { paddingX: -1 })).toThrow(RangeError);
   });
 
   it('filters by search query and category without crashing on unknown or empty DAG selection', () => {

@@ -38,9 +38,8 @@ function formatOperationLabel(type: ProofInstruction['type']): string {
 
 /**
  * Layer 3 — Synchronized Proof Algorithm Step List.
- * Displays each Euclidean construction step in execution order, highlights the active step
- * during playback, displays verified geometric invariants, and renders clickable prerequisite
- * badges that jump directly to prior Definitions, Postulates, Common Notions, or Propositions.
+ * Presents Euclidean construction steps in a calm, scannable list with concise operation pills,
+ * subtle inline verification checks, and clickable prerequisite jump links.
  */
 export function AlgorithmStepList({
   proof,
@@ -49,8 +48,8 @@ export function AlgorithmStepList({
   onSelectStep,
   onJumpToNode,
 }: AlgorithmStepListProps) {
-  const listRef = useRef<HTMLDivElement | null>(null);
-  const activeItemRef = useRef<HTMLDivElement | null>(null);
+  const listRef = useRef<HTMLOListElement | null>(null);
+  const activeItemRef = useRef<HTMLLIElement | null>(null);
 
   useEffect(() => {
     const container = listRef.current;
@@ -58,12 +57,12 @@ export function AlgorithmStepList({
     if (!container || !item) {
       return;
     }
-    const itemTop = item.offsetTop;
-    const itemBottom = itemTop + item.offsetHeight;
-    if (itemTop < container.scrollTop) {
-      container.scrollTop = itemTop;
-    } else if (itemBottom > container.scrollTop + container.clientHeight) {
-      container.scrollTop = itemBottom - container.clientHeight;
+    const containerRect = container.getBoundingClientRect();
+    const itemRect = item.getBoundingClientRect();
+    if (itemRect.top < containerRect.top) {
+      container.scrollTop -= containerRect.top - itemRect.top + 8;
+    } else if (itemRect.bottom > containerRect.bottom) {
+      container.scrollTop += itemRect.bottom - containerRect.bottom + 8;
     }
   }, [proof.id, activeStepIndex]);
 
@@ -80,85 +79,99 @@ export function AlgorithmStepList({
   }, [execution]);
 
   return (
-    <section className="algorithm-list-card" aria-label="Euclidean Proof Algorithm Steps">
+    <section className="algorithm-list-panel" aria-label="Euclidean Proof Algorithm Steps">
       <div className="algorithm-list-header">
-        <h3 className="algorithm-list-title">
-          Construction Algorithm ({proof.steps.length} steps)
-        </h3>
-        {assertionsByStepId.size > 0 ? (
-          <span className="algorithm-verified-summary">
-            ✓ {assertionsByStepId.size} verified invariants
-          </span>
-        ) : null}
+        <h3 className="algorithm-list-title">Construction Steps</h3>
+        <div className="algorithm-list-meta">
+          <span className="algorithm-step-count">{proof.steps.length} steps</span>
+          {assertionsByStepId.size > 0 ? (
+            <span className="algorithm-verified-summary" title="Verified geometric invariants">
+              ✓ {assertionsByStepId.size} verified
+            </span>
+          ) : null}
+        </div>
       </div>
 
-      <div ref={listRef} className="algorithm-steps">
-        {proof.steps.map((step, idx) => {
-          const isFailed = !execution.ok && execution.failedStepIndex === idx;
-          const isActive = idx === activeStepIndex;
-          const isCompleted = activeStepIndex >= 0 && idx < activeStepIndex && !isFailed;
-          const assertion = assertionsByStepId.get(step.id);
+      {proof.steps.length === 0 ? (
+        <p className="algorithm-empty">No construction steps defined.</p>
+      ) : (
+        <ol ref={listRef} className="algorithm-steps">
+          {proof.steps.map((step, idx) => {
+            const isFailed = !execution.ok && execution.failedStepIndex === idx;
+            const isActive = idx === activeStepIndex;
+            const isCompleted = activeStepIndex >= 0 && idx < activeStepIndex && !isFailed;
+            const assertion = assertionsByStepId.get(step.id);
 
-          const statusClass = isFailed
-            ? ' is-failed'
-            : isActive
-              ? ' is-active'
-              : isCompleted
-                ? ' is-completed'
-                : ' is-pending';
+            const statusClass = isFailed
+              ? ' is-failed'
+              : isActive
+                ? ' is-active'
+                : isCompleted
+                  ? ' is-completed'
+                  : ' is-pending';
 
-          return (
-            <div
-              key={step.id}
-              ref={isActive ? activeItemRef : null}
-              role="button"
-              tabIndex={0}
-              aria-current={isActive ? 'step' : undefined}
-              className={`algorithm-step-row${statusClass}`}
-              onClick={() => onSelectStep(idx)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  onSelectStep(idx);
-                }
-              }}
-            >
-              <div className="algorithm-step-index">{idx + 1}</div>
-              <div className="algorithm-step-body">
-                <div className="algorithm-step-top">
-                  <span className={`op-tag op-${step.type.toLowerCase()}`}>
-                    {formatOperationLabel(step.type)}
+            return (
+              <li
+                key={step.id}
+                ref={isActive ? activeItemRef : null}
+                className="algorithm-step-item"
+              >
+                <div
+                  role="button"
+                  tabIndex={0}
+                  aria-current={isActive ? 'step' : undefined}
+                  className={`algorithm-step-row${statusClass}`}
+                  onClick={() => onSelectStep(idx)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      onSelectStep(idx);
+                    }
+                  }}
+                >
+                  <span className="algorithm-step-num" aria-hidden="true">
+                    {idx + 1}
                   </span>
-                  {step.dependsOnNodeId ? (
-                    <button
-                      type="button"
-                      className="prereq-badge-btn"
-                      title={`Jump to ${step.dependsOnNodeId}`}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onJumpToNode(step.dependsOnNodeId!);
-                      }}
-                    >
-                      ↗ {step.justification ?? step.dependsOnNodeId}
-                    </button>
-                  ) : step.justification ? (
-                    <span className="prereq-static-tag">{step.justification}</span>
-                  ) : null}
-                  {assertion ? (
-                    <span className="assertion-pass-tag">
-                      ✓ {assertion.leftValue.toFixed(2)} = {assertion.rightValue.toFixed(2)}
-                    </span>
-                  ) : null}
+                  <div className="algorithm-step-content">
+                    <p className="algorithm-step-desc">{step.description}</p>
+                    <div className="algorithm-step-meta">
+                      <span className={`op-pill op-${step.type.toLowerCase()}`}>
+                        {formatOperationLabel(step.type)}
+                      </span>
+                      {step.dependsOnNodeId ? (
+                        <button
+                          type="button"
+                          className="prereq-link-pill"
+                          title={`Jump to ${step.dependsOnNodeId}`}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onJumpToNode(step.dependsOnNodeId!);
+                          }}
+                        >
+                          {step.justification ?? step.dependsOnNodeId} ↗
+                        </button>
+                      ) : step.justification ? (
+                        <span className="prereq-note">{step.justification}</span>
+                      ) : null}
+                      {assertion ? (
+                        <span
+                          className="assertion-pill"
+                          title={`Verified equality: ${assertion.leftValue.toFixed(2)} = ${assertion.rightValue.toFixed(2)}`}
+                        >
+                          ✓ {assertion.leftValue.toFixed(2)} = {assertion.rightValue.toFixed(2)}
+                        </span>
+                      ) : null}
+                    </div>
+                    {isFailed ? (
+                      <p className="algorithm-step-error">Error: {execution.error}</p>
+                    ) : null}
+                  </div>
                 </div>
-                <p className="algorithm-step-desc">{step.description}</p>
-                {isFailed ? (
-                  <p className="algorithm-step-error">Error: {execution.error}</p>
-                ) : null}
-              </div>
-            </div>
-          );
-        })}
-      </div>
+              </li>
+            );
+          })}
+        </ol>
+      )}
     </section>
   );
 }

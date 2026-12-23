@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   BOOK1_CATALOG,
   type ProofExecutionResult,
@@ -19,11 +19,43 @@ import { AlgorithmStepList } from './AlgorithmStepList.tsx';
 import { AppShell } from './AppShell.tsx';
 import { DetailProofCanvas } from './DetailProofCanvas.tsx';
 import {
+  FullScreenTreeModal,
   MasterTreeFooter,
   MasterTreeHeader,
   MasterTreePane,
   type MasterTreeViewMode,
 } from './MasterTreePane.tsx';
+
+const KEYBOARD_SHORTCUTS: readonly {
+  readonly keys: readonly string[];
+  readonly separator?: string;
+  readonly description: string;
+}[] = [
+  { keys: ['←', '→'], separator: '/', description: 'Step backward or forward' },
+  { keys: ['Space'], description: 'Play or pause construction' },
+  { keys: ['Home', 'End'], separator: '/', description: 'Jump to first or last step' },
+  { keys: ['[', ']'], separator: '/', description: 'Previous or next Book I entry' },
+  { keys: ['T'], description: 'Toggle full-screen dependency tree' },
+  { keys: ['/'], description: 'Focus Book I search' },
+  { keys: ['R'], description: 'Reset dragged vertices' },
+  { keys: ['?'], description: 'Toggle keyboard shortcuts' },
+];
+
+/**
+ * Extracts the concise human title after an em-dash prefix when present
+ * (e.g. "Proposition I.47 — Pythagorean Theorem" -> "Pythagorean Theorem").
+ */
+function getDisplayTitle(fullTitle: string): string {
+  const dashIndex = fullTitle.indexOf(' — ');
+  return dashIndex >= 0 ? fullTitle.slice(dashIndex + 3) : fullTitle;
+}
+
+/**
+ * Formats a proof category slug into a clean eyebrow label.
+ */
+function formatCategoryLabel(category: string): string {
+  return category.replace('-', ' ');
+}
 
 /**
  * Layer 3 — Root Presentation Component coordinating the Master/Detail Book I explorer.
@@ -36,7 +68,9 @@ export function App() {
   const [selectedId, setSelectedId] = useState<string>('I.47');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [categoryFilter, setCategoryFilter] = useState<TreeCategoryFilter>('all');
-  const [viewMode, setViewMode] = useState<MasterTreeViewMode>('dag');
+  const [viewMode, setViewMode] = useState<MasterTreeViewMode>('list');
+  const [isTreeFullscreen, setIsTreeFullscreen] = useState<boolean>(false);
+  const [showShortcuts, setShowShortcuts] = useState<boolean>(false);
 
   const [activeStepIndex, setActiveStepIndex] = useState<number>(0);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
@@ -46,6 +80,8 @@ export function App() {
     readonly proofId: string;
     readonly execution: ProofExecutionResult;
   } | null>(null);
+
+  const shortcutsWrapRef = useRef<HTMLDivElement | null>(null);
 
   const highlight = useMemo(
     () => computeDependencyHighlight(dag, selectedId, searchQuery, categoryFilter),
@@ -88,6 +124,22 @@ export function App() {
     setIsPlaying(false);
     setPointOverrides({});
   }, [selectedEntry.id, selectedEntry.steps.length]);
+
+  useEffect(() => {
+    if (!showShortcuts) {
+      return;
+    }
+    const handlePointerDown = (event: MouseEvent) => {
+      if (
+        shortcutsWrapRef.current &&
+        !shortcutsWrapRef.current.contains(event.target as Node)
+      ) {
+        setShowShortcuts(false);
+      }
+    };
+    window.addEventListener('mousedown', handlePointerDown);
+    return () => window.removeEventListener('mousedown', handlePointerDown);
+  }, [showShortcuts]);
 
   const handleVertexChange = (pointId: string, nextCoords: Vec2) => {
     setIsPlaying(false);
@@ -171,13 +223,39 @@ export function App() {
         return;
       }
 
+      if (event.key === 'Escape' && isTreeFullscreen) {
+        event.preventDefault();
+        setIsTreeFullscreen(false);
+        return;
+      }
+
+      if (event.key === 'Escape' && showShortcuts) {
+        event.preventDefault();
+        setShowShortcuts(false);
+        return;
+      }
+
+      if (event.key === 't' || event.key === 'T') {
+        event.preventDefault();
+        setShowShortcuts(false);
+        setIsTreeFullscreen((open) => !open);
+        return;
+      }
+
+      if (event.key === '?' && !isTreeFullscreen) {
+        event.preventDefault();
+        setShowShortcuts((open) => !open);
+        return;
+      }
+
       if (target?.dataset.draggableVertex === 'true' && event.key.startsWith('Arrow')) {
         return;
       }
 
       if (event.key === '/') {
         event.preventDefault();
-        const searchEl = document.querySelector<HTMLInputElement>('.tree-search-input');
+        const selector = isTreeFullscreen ? '.fs-tree-search-input' : '.tree-search-input';
+        const searchEl = document.querySelector<HTMLInputElement>(selector);
         searchEl?.focus();
         searchEl?.select();
         return;
@@ -192,6 +270,10 @@ export function App() {
       if (event.key === ']') {
         event.preventDefault();
         handleSelectCatalogStep(1);
+        return;
+      }
+
+      if (isTreeFullscreen) {
         return;
       }
 
@@ -223,7 +305,10 @@ export function App() {
         return;
       }
 
-      if (event.key === 'k' || (event.key === ' ' && tagName !== 'BUTTON' && target?.getAttribute('role') !== 'button')) {
+      if (
+        event.key === 'k' ||
+        (event.key === ' ' && tagName !== 'BUTTON' && target?.getAttribute('role') !== 'button')
+      ) {
         event.preventDefault();
         handleTogglePlay();
         return;
@@ -237,7 +322,29 @@ export function App() {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [totalSteps, activeStepIndex, handleTogglePlay, handleSelectCatalogStep, evaluation.hasCustomOverrides]);
+  }, [
+    totalSteps,
+    activeStepIndex,
+    handleTogglePlay,
+    handleSelectCatalogStep,
+    evaluation.hasCustomOverrides,
+    showShortcuts,
+    isTreeFullscreen,
+  ]);
+
+  const handleOpenFullscreenTree = useCallback(() => {
+    setShowShortcuts(false);
+    setIsTreeFullscreen(true);
+  }, []);
+
+  const handleCloseFullscreenTree = useCallback(() => {
+    setIsTreeFullscreen(false);
+  }, []);
+
+  const handleOpenProofFromTree = useCallback((nodeId: string) => {
+    setSelectedId(nodeId);
+    setIsTreeFullscreen(false);
+  }, []);
 
   const handleResetPlayback = () => {
     setIsPlaying(false);
@@ -249,31 +356,114 @@ export function App() {
     setCategoryFilter('all');
   };
 
+  const displayTitle = getDisplayTitle(selectedEntry.title);
+
   return (
-    <AppShell
-      headerTitle={metadata.name}
-      headerSubtitle="Book I Interactive Dependency & Proof Explorer"
-      headerActions={<span>v{metadata.version}</span>}
-      masterSubHeader={
-        <MasterTreeHeader
-          searchQuery={searchQuery}
-          onSearchQueryChange={setSearchQuery}
-          categoryFilter={categoryFilter}
-          onCategoryFilterChange={setCategoryFilter}
-          viewMode={viewMode}
-          onViewModeChange={setViewMode}
-        />
-      }
-      masterContent={
-        <MasterTreePane
-          dag={dag}
-          layout={layout}
-          highlight={highlight}
-          viewMode={viewMode}
-          onSelectNode={setSelectedId}
-          onResetFilters={handleResetFilters}
-        />
-      }
+    <>
+      <AppShell
+        headerTitle={metadata.name}
+        headerSubtitle="Book I · Interactive Proof Workbench"
+        headerActions={
+          <>
+            <button
+              type="button"
+              className="header-tree-btn"
+              aria-expanded={isTreeFullscreen}
+              title="Open full-screen dependency tree (T)"
+              onClick={handleOpenFullscreenTree}
+            >
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+                <circle cx="8" cy="3" r="1.8" stroke="currentColor" strokeWidth="1.4" />
+                <circle cx="3.8" cy="12.5" r="1.8" stroke="currentColor" strokeWidth="1.4" />
+                <circle cx="12.2" cy="12.5" r="1.8" stroke="currentColor" strokeWidth="1.4" />
+                <path
+                  d="M7.2 4.7L4.6 10.8M8.8 4.7l2.6 6.1"
+                  stroke="currentColor"
+                  strokeWidth="1.3"
+                  strokeLinecap="round"
+                />
+              </svg>
+              <span>Dependency Tree</span>
+            </button>
+            <div className="shortcuts-popover-wrap" ref={shortcutsWrapRef}>
+              <button
+                type="button"
+                className={`shortcuts-trigger-btn${showShortcuts ? ' is-open' : ''}`}
+                aria-expanded={showShortcuts}
+                aria-haspopup="dialog"
+                aria-controls="shortcuts-popover"
+                title="Keyboard shortcuts (?)"
+                onClick={() => setShowShortcuts((open) => !open)}
+              >
+                <span className="shortcuts-trigger-glyph" aria-hidden="true">
+                  ?
+                </span>
+                <span>Shortcuts</span>
+              </button>
+
+              {showShortcuts ? (
+                <div
+                  id="shortcuts-popover"
+                  className="shortcuts-popover"
+                  role="dialog"
+                  aria-label="Keyboard shortcuts"
+                >
+                  <div className="shortcuts-popover-header">
+                    <span className="shortcuts-popover-title">Keyboard Shortcuts</span>
+                    <button
+                      type="button"
+                      className="shortcuts-close-btn"
+                      aria-label="Close keyboard shortcuts"
+                      onClick={() => setShowShortcuts(false)}
+                    >
+                      ×
+                    </button>
+                  </div>
+                  <div className="shortcuts-grid">
+                    {KEYBOARD_SHORTCUTS.map((item) => (
+                      <div key={item.description} className="shortcut-row">
+                        <span className="shortcut-desc">{item.description}</span>
+                        <span className="shortcut-keys">
+                          {item.keys.map((keyLabel, idx) => (
+                            <span key={keyLabel} className="shortcut-key-group">
+                              {idx > 0 && item.separator ? (
+                                <span className="shortcut-key-sep">{item.separator}</span>
+                              ) : null}
+                              <kbd>{keyLabel}</kbd>
+                            </span>
+                          ))}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
+            </div>
+            <span className="header-version">v{metadata.version}</span>
+          </>
+        }
+        masterSubHeader={
+          <MasterTreeHeader
+            searchQuery={searchQuery}
+            onSearchQueryChange={setSearchQuery}
+            categoryFilter={categoryFilter}
+            onCategoryFilterChange={setCategoryFilter}
+            viewMode={viewMode}
+            onViewModeChange={setViewMode}
+            onOpenFullscreenTree={handleOpenFullscreenTree}
+          />
+        }
+        masterContent={
+          <MasterTreePane
+            dag={dag}
+            layout={layout}
+            highlight={highlight}
+            viewMode={viewMode}
+            onSelectNode={setSelectedId}
+            onResetFilters={handleResetFilters}
+            onOpenFullscreenTree={handleOpenFullscreenTree}
+          />
+        }
       masterSubFooter={
         <MasterTreeFooter
           totalCount={BOOK1_CATALOG.length}
@@ -283,48 +473,63 @@ export function App() {
         />
       }
       detailContent={
-        <article className="detail-card">
-          <div className="detail-header-row">
-            <span className={`badge badge-${selectedEntry.category}`}>{selectedEntry.category}</span>
-            <div className="catalog-nav-group" role="group" aria-label="Browse Book I sequentially">
-              <button
-                type="button"
-                className="catalog-nav-btn"
-                title="Previous entry ([)"
-                onClick={() => handleSelectCatalogStep(-1)}
-              >
-                ← Prev
-              </button>
-              <button
-                type="button"
-                className="catalog-nav-btn"
-                title="Next entry (])"
-                onClick={() => handleSelectCatalogStep(1)}
-              >
-                Next →
-              </button>
+        <article className="detail-workspace">
+          <header className="detail-header">
+            <div className="detail-eyebrow">
+              <span className={`badge badge-${selectedEntry.category}`}>
+                {formatCategoryLabel(selectedEntry.category)}
+              </span>
+              <span className="detail-id-code">{selectedEntry.id}</span>
             </div>
-          </div>
-          <h2 className="detail-heading">{selectedEntry.title}</h2>
-          <blockquote className="detail-statement">{selectedEntry.statement}</blockquote>
 
-          {selectedEntry.prerequisites.length > 0 ? (
-            <div className="prereq-row">
-              <strong style={{ fontSize: '0.82rem', color: 'var(--ink-secondary)' }}>
-                Direct prerequisites:
-              </strong>
-              {selectedEntry.prerequisites.map((prereqId) => (
+            <div className="detail-title-row">
+              <h2 className="detail-heading">{displayTitle}</h2>
+              <div className="catalog-nav-group" role="group" aria-label="Browse Book I sequentially">
                 <button
-                  key={prereqId}
                   type="button"
-                  className="prereq-chip"
-                  onClick={() => setSelectedId(prereqId)}
+                  className="catalog-nav-btn"
+                  title="Previous entry ([)"
+                  onClick={() => handleSelectCatalogStep(-1)}
                 >
-                  {prereqId}
+                  ← Prev
                 </button>
-              ))}
+                <button
+                  type="button"
+                  className="catalog-nav-btn"
+                  title="Next entry (])"
+                  onClick={() => handleSelectCatalogStep(1)}
+                >
+                  Next →
+                </button>
+              </div>
             </div>
-          ) : null}
+
+            <p className="detail-statement">{selectedEntry.statement}</p>
+
+            {selectedEntry.prerequisites.length > 0 ? (
+              <div className="prereq-row" aria-label="Direct prerequisites">
+                <span className="prereq-label">Builds on</span>
+                <div className="prereq-list">
+                  {selectedEntry.prerequisites.map((prereqId) => {
+                    const prereqTitle = dag.hasNode(prereqId)
+                      ? dag.getNode(prereqId).data.title
+                      : prereqId;
+                    return (
+                      <button
+                        key={prereqId}
+                        type="button"
+                        className="prereq-chip"
+                        title={prereqTitle}
+                        onClick={() => setSelectedId(prereqId)}
+                      >
+                        {prereqId}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ) : null}
+          </header>
 
           <div className="proof-workspace-grid">
             <DetailProofCanvas
@@ -360,24 +565,27 @@ export function App() {
           </div>
         </article>
       }
-      footerLeft={
-        <div className="shortcut-legend" aria-label="Keyboard shortcuts">
-          <span>Euclid&apos;s Elements — Book I</span>
-          <span className="shortcut-pill">
-            <kbd>←</kbd>/<kbd>→</kbd> Step
+        footerLeft={<span>Euclid&apos;s Elements — Book I</span>}
+        footerRight={
+          <span>
+            {dag.nodeCount()} entries · {dag.edgeCount()} dependencies
           </span>
-          <span className="shortcut-pill">
-            <kbd>Space</kbd> Play
-          </span>
-          <span className="shortcut-pill">
-            <kbd>[</kbd>/<kbd>]</kbd> Proposition
-          </span>
-          <span className="shortcut-pill">
-            <kbd>/</kbd> Search
-          </span>
-        </div>
-      }
-      footerRight={<span>{dag.nodeCount()} Nodes · {dag.edgeCount()} Dependency Edges</span>}
-    />
+        }
+      />
+
+      {isTreeFullscreen ? (
+        <FullScreenTreeModal
+          dag={dag}
+          highlight={highlight}
+          searchQuery={searchQuery}
+          onSearchQueryChange={setSearchQuery}
+          categoryFilter={categoryFilter}
+          onCategoryFilterChange={setCategoryFilter}
+          onSelectNode={setSelectedId}
+          onOpenProof={handleOpenProofFromTree}
+          onClose={handleCloseFullscreenTree}
+        />
+      ) : null}
+    </>
   );
 }
